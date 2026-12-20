@@ -10,7 +10,39 @@ nav,.dock,.player{position:sticky;bottom:0;z-index:3;backdrop-filter:blur(25px) 
 @media(max-height:755px){.hero{min-height:212px;margin-top:8px;padding:17px 19px}.heading{margin:18px 2px 10px}.prayers .item{min-height:56px;padding-block:8px}header{min-height:49px}.lesson .stage{margin:8px 0;min-height:172px}#man{width:min(100%,30dvh)}.lesson .arab{font-size:22px}.lesson h2{font-size:22px}.player{padding-top:7px}}
 @media(min-width:540px){body{background:radial-gradient(circle at 20% 10%,#f5f8ff,transparent 65%),linear-gradient(145deg,#e4edff,#dce2ef);background-attachment:fixed;padding:20px 0}main{width:424px;min-height:calc(100dvh - 40px);max-width:100%;border-radius:36px;overflow:clip;box-shadow:0 20px 70px #1b365327,0 0 0 1px #ffffffa8}.hero{min-height:256px}section{padding-top:15px}.prayers .item{min-height:68px}.count{min-height:calc(100dvh - 40px)}}
 
-.stage canvas{position:absolute;inset:0;touch-action:pan-y;cursor:grab}.rotate{position:absolute;z-index:3;top:12px;left:12px;background:#ffffffdd;color:#225dc0;border-radius:30px;padding:10px 14px;font-size:14px;font-weight:600}.stage[data-error] .rotate{display:none}.stage[data-error]:after{content:attr(data-error);font-size:12px;color:#667}.stage{isolation:isolate}.stage canvas:active{cursor:grabbing}.toart{position:absolute;right:12px;top:12px;color:#2157c3;border-radius:24px;background:#fff;padding:10px 14px;z-index:2}.stage .film{background-repeat:no-repeat}.stage #man{clip-path:inset(.4%)}.stage .film2{transform-origin:50% 95%}.stage #man.live{display:grid;place-items:center;background:none;clip-path:none;width:min(100%,40dvh)}#man.live img{display:block;width:100%;height:auto;pointer-events:none;user-select:none}.stage:has(.live){min-height:min(100vw - 42px,40dvh)}.live{transition:transform .22s}.lesson header span{font-size:15px;line-height:1.2}.prayers .item:first-child{color:var(--ink)}.segment button{white-space:nowrap}.prayers .end{font-variant-numeric:tabular-nums}.hero h1{letter-spacing:-1.1px} @media(max-width:385px){.segment button{font-size:12px}.lesson header span{font-size:14px}}</style><main id="app"></main><script>/*The MIT License
+.stage canvas{position:absolute;inset:0;touch-action:pan-y;cursor:grab}.rotate{position:absolute;z-index:3;top:12px;left:12px;background:#ffffffdd;color:#225dc0;border-radius:30px;padding:10px 14px;font-size:14px;font-weight:600}.stage[data-error] .rotate{display:none}.stage[data-error]:after{content:attr(data-error);font-size:12px;color:#667}.stage{isolation:isolate}.stage canvas:active{cursor:grabbing}.toart{position:absolute;right:12px;top:12px;color:#2157c3;border-radius:24px;background:#fff;padding:10px 14px;z-index:2}.stage .film{background-repeat:no-repeat}.stage #man{clip-path:inset(.4%)}.stage .film2{transform-origin:50% 95%}.stage #man.live{display:grid;place-items:center;background:none;clip-path:none;width:min(100%,40dvh)}#man.live img{display:block;width:100%;height:auto;pointer-events:none;user-select:none}.stage:has(.live){min-height:min(100vw - 42px,40dvh)}.live{transition:transform .22s}.lesson header span{font-size:15px;line-height:1.2}.prayers .item:first-child{color:var(--ink)}.segment button{white-space:nowrap}.prayers .end{font-variant-numeric:tabular-nums}.hero h1{letter-spacing:-1.1px} @media(max-width:385px){.segment button{font-size:12px}.lesson header span{font-size:14px}}
+.hero .clear{position:absolute;right:12px;top:10px;min-height:38px;width:38px;padding:0;background:#10224866;color:white;font-size:24px;font-weight:400}
+.choice{padding:10px 13px;border-radius:19px;gap:12px;margin-bottom:8px}
+.choice .big,.choice:nth-child(2) .big{width:40px;height:40px;border-radius:13px;background:#f0f4fb;color:#56647b;font-weight:600;font-size:18px}
+.choice.picked .big{background:var(--blue);color:#fff}
+.choice b{font-size:17px}.choice small{margin-top:2px}.choice:last-child{margin-bottom:0}
+.picker .sp{margin-top:16px}.picker .segment{margin:8px 0 14px}.picker h1{font-size:29px}
+.picker .note{margin-top:12px}.picker .group .item{min-height:54px;padding-block:8px}.picker .group .end{font-size:13px}
+.lesson .bar{display:flex;gap:4px;background:none;height:5px}
+.lesson .bar span{flex:1;background:#e2e8f3;border-radius:10px;overflow:hidden}
+.lesson .between button,.player .between button{min-height:38px}.lesson .between{margin:0 0 4px}
+.lesson .arab{line-height:1.45;text-wrap:balance}.lesson p{text-wrap:balance}
+.lesson .stage{flex:none;height:clamp(180px,37dvh,380px);min-height:0;margin:12px 0}
+.lesson .stage #man.live{width:min(100%,37dvh,380px)}
+.lesson .stage:has(.live){min-height:0}
+.player{margin-top:auto}
+@media(max-height:740px){
+ section:has(.hero){padding-block:6px}
+ .hero{min-height:188px;padding:14px 18px;margin-top:5px}
+ .hero h1{margin-block:7px 2px}
+ .heading{margin:14px 2px 8px}
+ .prayers .item{min-height:51px;padding-block:6px}
+ .prayers .tile{width:34px;height:34px}
+ .lesson .stage{height:32dvh;margin:6px 0}
+ .lesson .stage #man.live{width:min(100%,32dvh)}
+ .lesson p{margin:4px auto;font-size:15px}
+ .lesson .arab{font-size:21px;margin:4px 0}
+ .lesson h2{font-size:21px}
+ .lesson header{min-height:43px}
+ .lesson .between button{min-height:32px}
+}
+@media(max-width:360px){:root{--pad:14px}.segment button{padding-inline:2px}.picker h1{font-size:26px}.lesson .tools button:not(.play){width:43px}.lesson .arab{font-size:20px}}
+</style><main id="app"></main><script>/*The MIT License
 
 Copyright © 2010-2023 three.js authors
 
@@ -45,9 +77,9 @@ right:'M9 5l7 7-7 7',back:'M15 5l-7 7 7 7',tick:'M4 12l5 5L20 6',play:'M7 4v16l1
 home:'M3 10l9-8 9 8v11h-6v-7H9v7H3z',book:'M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14',gear:'M2 7h4m4 0h12M2 17h12m4 0h4M10 7a2 2 0 11-4 0 2 2 0 014 0M18 17a2 2 0 11-4 0 2 2 0 014 0',repeat:'M4 11a8 8 0 118 9M4 4v7h7',drop:'M12 2Q-2 20 12 22Q26 20 12 2Z',comp:'M22 12a10 10 0 11-20 0 10 10 0 0120 0M16 7l-2 7-6 3 2-7z',clock:'M22 12a10 10 0 11-20 0 10 10 0 0120 0M12 6v6l4 2'}
 
 let sound=true,part=0,step=0,checks=new Set(),speed=1,auto=true,run=false,timer,token=0,lang='ky',ss=window.speechSynthesis
-function stop(){paused=false;player.onended=null;player.onerror=null;playback?.pause();playback=null;clearTimeout(timer);token++;ss?.cancel();run=false}
+function stop(){if(speaking&&paused)ss.resume();pending=null;speaking=false;cancelAnimationFrame(frame);paused=false;player.onended=null;player.onerror=null;playback?.pause();playback=null;clearTimeout(timer);token++;ss?.cancel();run=false}
 
-function mute(b){sound=!sound;b.innerHTML=I(sound?'sound':'off');if(run)start()}
+
 let names=['Багымдат','Бешим','Аср','Шам','Куптан'],icons=['sun','day','day','eve','moon']
 
 let parts=['Сүннөт','Парз']
@@ -92,19 +124,15 @@ else if([14,18,21,33,37,40].includes(i))keys.push(...Array(3).fill([14,33].inclu
 else if(templates[i][4])keys.push('ar'+(templates[i][4]===ak?1:i===52?51:i===34?15:i===35?16:i))
 return keys}
 function mode(){return auto?'Автоматтык режим':'Кол менен'}
-function rate(b){speed=speed==1?.8:speed==.8?1.2:1;b.textContent=speed+'×';player.playbackRate=speed}
+function rate(b){if(pending&&!paused)freeze();speed=speed==1?.8:speed==.8?1.2:1;b.textContent=speed+'×';player.playbackRate=speed;if(pending&&!paused)schedule(pending);save()}
 function prime(){
-if(sound&&player.paused){player.src=clips.ky0;player.muted=true;player.play().then(()=>{if(player.muted)player.pause()}).catch(()=>{})}
+if(sound&&player.paused){player.src=clips.ky0;player.muted=true;player.play().then(()=>{if(player.muted&&playback!==player)player.pause()}).catch(()=>{})}
 if(!keepScreen&&navigator.wakeLock)navigator.wakeLock.request('screen').then(l=>{keepScreen=l;l.onrelease=()=>keepScreen=null}).catch(()=>{})}
-function toggle(){
-if(run){if(playback===player&&!player.paused){player.pause();paused=true;run=false}else stop();document.querySelector('#toggle').innerHTML=I('play');document.querySelector('#status').textContent='Тыныгуу'}
-else if(paused){paused=false;run=true;document.querySelector('#toggle').innerHTML=I('pause');document.querySelector('#status').textContent='Угуңуз';player.play().catch(()=>start())}
-else start()}
 function start(){
 stop();let id=token;run=true;document.querySelector('#toggle').innerHTML=I('pause')
 let status=document.querySelector('#status'),keys=sequence(step),index=0,arab=document.querySelector('.arab'),whole=steps[step][4]
-function later(fn,ms){timer=setTimeout(()=>{if(id===token)fn()},ms/speed)}
-function finish(){if(auto)go(step+1);else{toggle();status.textContent='Кийинки кадам →'}}
+function later(fn,ms){schedule({fn,ms,id})}
+function finish(){if(auto)go(step+1);else{stop();document.querySelector('#toggle').innerHTML=I('play');status.textContent='Кийинки кадам →'}}
 function playNext(){
 if(id!==token)return
 if(index>=keys.length){finish();return}
@@ -118,14 +146,13 @@ let total=keys.filter(x=>!x.startsWith('ky')).length;if(!guide&&total>=3)label+=
 status.textContent=sound?label:'Үн өчүк'
 let completed=false
 function done(sec){
-if(id!==token||completed)return;completed=true;playback=null;if(animateArt&&action[step]){cancelAnimationFrame(frame);let base=index===1?0:keys.slice(0,index-1).reduce((v,x)=>v+durations[x]+.18,0)*1000;let ts=performance.now();function tail(t){if(token!==id||!animateArt)return;animateArt(base+sec*1000+(t-ts)*speed);if(t-ts<220/speed)frame=requestAnimationFrame(tail)}tail(ts)}
-let gap=(step===0&&index===2)?(practice?3200:1100):guide?(index===keys.length?700:180):practice?Math.min(2900,Math.max(800,sec*520)):verse?380:330
-if(practice&&!guide)status.textContent='Кайталаңыз'
+if(id!==token||completed)return;completed=true;playback=null;if(animateArt&&action[step]){cancelAnimationFrame(frame);let base=index===1?0:keys.slice(0,index-1).reduce((v,x)=>v+durations[x]+.13,0)*1000;let ts=performance.now();function tail(t){if(token!==id||!animateArt||paused)return;animateArt(base+sec*1000+(t-ts)*speed);if(t-ts<130/speed)frame=requestAnimationFrame(tail)}tail(ts)}
+let gap=gapFor(key,index===keys.length,sec,step===0&&index===2)
+if(practice&&!guide&&sound)status.textContent='Кайталаңыз'
 later(playNext,gap)}
-if(!sound){followVoice(id,key,index,true);let sec=durations[key];later(()=>done(sec),sec*1000);return}
-if(guide&&!(step===0&&index===2)&&lang==='ru'&&ss){
-followVoice(id,key,index,true);let u=new SpeechSynthesisUtterance((key==='ky312'?'Прочитайте дуа Кунут':ru[Number(key.slice(2))]));u.lang='ru-RU';u.rate=.95*speed;u.onend=u.onerror=()=>done(1);ss.speak(u);return}
-player.muted=false;player.src=clips[key];player.playbackRate=speed;playback=player
+if(sound&&guide&&!(step===0&&index===2)&&lang==='ru'&&ss){
+followVoice(id,key,index,true);let u=new SpeechSynthesisUtterance((key==='ky312'?'Прочитайте дуа Кунут':ru[Number(key.slice(2))]));u.lang='ru-RU';u.rate=.95*speed;speaking=true;u.onend=u.onerror=()=>{if(id!==token)return;speaking=false;done(durations[key])};ss.speak(u);return}
+player.muted=!sound;player.src=clips[key];player.playbackRate=speed;playback=player
 followVoice(id,key,index,false);player.onended=()=>done(player.duration||durations[key])
 function failed(){if(id!==token)return;stop();status.textContent='Үн үчүн ▶ басыңыз';document.querySelector('#toggle').innerHTML=I('play')}
 player.onerror=failed;player.play().catch(()=>{if(!paused)failed()})
@@ -139,7 +166,7 @@ function studio(from=false){show(`${head('Үндөр','settings('+from+')')}<h1>
 Object.assign(paths,{dusk:'M4 18h16M3 21h18M6 15a6 6 0 1112 0M12 2v2M3 7l2 2m14 0 2-2M2 14h1m18 0h1',next:'M5 5v14l11-7zM19 5v14',prev:'M19 5v14L8 12zM5 5v14',pause:'M6 5h3.5v14H6zM14.5 5H18v14h-3.5z',list:'M8 6h13M8 12h13M8 18h13M3 6h.5M3 12h.5M3 18h.5',zoom:'M17 10a7 7 0 11-14 0 7 7 0 0114 0M15 15l6 6M7 10h6m-3-3v6',out:'M17 10a7 7 0 11-14 0 7 7 0 0114 0M15 15l6 6M7 10h6',shirt:'M8 3L2 7l3 5 2-1v10h10V11l2 1 3-5-6-4Q12 9 8 3Z',logo:'M21 15A9.9 9.9 0 019 2C-3 6 2 23 13 22Q19 21 21 15ZM16 2Q16 7 21 7Q16 7 16 12Q16 7 11 7Q16 7 16 2Z'})
 const I=k=>`<svg aria-hidden="true" viewBox="0 0 24 24" fill="${['play','prev','next','pause','logo'].includes(k)?'currentColor':'none'}" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="${paths[k]}"/></svg>`
 const btn=(k,f,title,cls='round')=>`<button class="${cls}" onclick="${f}" aria-label="${title}">${I(k)}</button>`
-const soundBtn=()=>btn(sound?'sound':'off','mute(this)','Үн')
+const soundBtn=()=>btn(sound?'sound':'off','changeSound(this)','Үн')
 const head=(t,f='home()')=>`<header>${btn('back',f,'Артка')}<span>${t}</span>${soundBtn()}</header>`
 const cta=(t,f,k='')=>`<button class="cta" onclick="${f}">${k?I(k):''}${t}</button>`
 const dock=(s)=>`<div class="dock">${s}</div>`
@@ -148,17 +175,17 @@ const tile=k=>`<span class="tile ${k}">${I(k)}</span>`,end=t=>`<span class="end"
 const item=(k,t,d,f)=>`<button class="item" onclick="${f}">${tile(k)}<span class="grow"><b>${t}</b></span>${end(d)}</button>`
 const tick=on=>`<span class="check ${on?'checked':''}">${on?I('tick'):''}</span>`
 const segment=(opts,val,f)=>`<div class="segment">${opts.map((t,i)=>`<button aria-pressed="${i===val}" class="${i===val?'active':''}" onclick="${f(i)}">${t}</button>`).join('')}</div>`
-function show(s,n,footer='',cls='',keep=false){let y=scrollY;stop();if(cls!=='lesson'&&keepScreen)keepScreen.release().catch(()=>{});app.innerHTML=`<section class="${cls}">${s}</section>${footer}${n==null?'':nav(n)}`;scrollTo(0,keep?y:0)}
+function show(s,n,footer='',cls='',keep=false){let y=scrollY;stop();save();if(cls!=='lesson'&&keepScreen)keepScreen.release().catch(()=>{});app.innerHTML=`<section class="${cls}">${s}</section>${footer}${n==null?'':nav(n)}`;scrollTo(0,keep?y:0)}
 function home(){lastPose=null;angle=null;prayer=0;buildLesson(0);checks.clear();show(`<header><span class="brand">${I('logo')}Нур</span>${soundBtn()}</header>
-<div class="hero"><div class="row">${I('sun')}Таңкы намаз</div><h1>Багымдат</h1><p>2 рекет сүннөт · 2 рекет парз</p><button onclick="enter(0)">${I('play')}Баштоо</button></div>
+<div class="hero">${cover()}</div>
 <div class="between heading"><h2>Беш убак намаз</h2></div>
 <div class="group prayers">${names.map((t,j)=>`<button class="item" onclick="enter(${j})">${tile(['sun','day','dusk','eve','moon'][j])}<b class="grow">${t}</b><span class="end primary">${['2 + 2','4 + 4 + 2','4 + 4','3 + 2','4 + 4 + 2 + 3'][j]} ${I('right')}</span></button>`).join('')}</div>`,0)}
 const checklist=[['clock','Убакыт','Намаздын убактысы кирдиби?'],['comp','Кыбыла','Кыбылага жүз бурдуңузбу?'],['star','Тазалык','Денеңиз, кийимиңиз жана намаз окуй турган жер тазабы?'],['drop','Даарат','Дааратыңыз барбы?'],['shirt','Кийим','Аврат жерлер жабыкпы?']]
 function prep(keep=false){show(`${head(names[prayer])}<h1>Даярдык</h1><div class="between"><p>Ар бирин текшериңиз</p><b class="mini">${checks.size} / 5</b></div><div class="meter">${checklist.map((_,i)=>`<i class="${checks.has(i)?'on':''}"></i>`).join('')}</div><div class="group checklist">${checklist.map(([k,t,d],i)=>`<button class="item" aria-pressed="${checks.has(i)}" onclick="check(${i})">${tile(k)}<span class="grow"><b>${t}</b><small>${d}</small></span>${tick(checks.has(i))}</button>`).join('')}</div>`,null,dock(cta('Улантуу','choose()')+'<small>Машыгуу үчүн белгилебей эле өтсөңүз болот.</small>'),'',keep)}
 function check(i){checks.has(i)?checks.delete(i):checks.add(i);prep(true)}
 function positionPicker(f){return segment(['Көкүрөккө жакын','Киндиктен төмөн'],lower?1:0,i=>'lower='+!!i+';'+f)}
-function choose(j=0){buildLesson(j);show(`${head(names[prayer],'prep()')}<h1>Бөлүктү тандаңыз</h1><p>${prayers[prayer].map(([t,r])=>r+' '+t.toLowerCase()).join(' · ')}</p><div class="sp">${parts.map((t,i)=>`<button class="choice ${i==part?'picked':''}" aria-pressed="${i==part}" onclick="choose(${i})"><span class="big">${I(i?'day':'sun')}</span><span class="grow"><b>${t}</b><small>${prayers[prayer][i][1]} рекет${prayers[prayer][i][3]==='extra'?' · кошумча':''}</small></span>${tick(i===part)}</button>`).join('')}</div>
-<div class="sp">${rhythm("choose(part)")}</div><b>Кол байлоо</b>${positionPicker("choose(part)")}<div class="group">${item('sound','Үн жана ылдамдык',(lang=='ky'?'Кыр':'Рус')+' · '+speed+'×','settings(true)')}${item('list','Кадамдар',steps.length,'lessons(2)')}</div><p class="note">Киндиктен төмөн байлоо 3D үлгүсүндө көрсөтүлөт. Ниеттин сөздөрү — үйрөнүү үчүн мисал.</p>`,null,dock(cta(parts[j]+' · Баштоо','count(3)','play')))}
+function choose(j=0){let preserve=!!document.querySelector('.picker');buildLesson(j);show(`${head(names[prayer],'prep()')}<h1>Бөлүктү тандаңыз</h1><div class="sp">${parts.map((t,i)=>`<button class="choice ${i==part?'picked':''}" aria-pressed="${i==part}" onclick="choose(${i})"><span class="big">${i+1}</span><span class="grow"><b>${t}</b><small>${prayers[prayer][i][1]} рекет${prayers[prayer][i][3]==='extra'?' · кошумча':''}</small></span>${tick(i===part)}</button>`).join('')}</div>
+<div class="sp">${rhythm("choose(part)")}</div><b>Кол байлоо</b>${positionPicker("choose(part)")}<div class="group">${item('sound','Үн жана ылдамдык',(lang=='ky'?'Кыр':'Рус')+' · '+speed+'×','settings(true)')}${item('list','Кадамдар',steps.length,'lessons(2)')}</div><p class="note">Киндиктен төмөн байлоо 3D үлгүсүндө көрсөтүлөт. Ниеттин сөздөрү — үйрөнүү үчүн мисал.</p>`,null,dock(cta('Баштоо · ≈ '+minutes()+' мүн','count(3)','play')),'picker',preserve)}
 function count(n){lastPose=null;angle=null;stop();if(n===3)prime();app.innerHTML=`<section class="count"><b>${names[prayer]} · ${parts[part]}</b><div class="orbit">${n}</div><button onclick="choose(part)">Токтотуу</button></section>`;scrollTo(0,0);timer=setTimeout(()=>n?count(n-1):go(0),n?1000:450)}
 let lower=false,model=null,angle=null,expanded=false,frame=0,lastPose=null
 function createModel(){
@@ -318,11 +345,12 @@ animateArt=ms=>{lastTime=ms;paint(ms)}
 paint(repeat&&run?9999:0)}
 function followVoice(id,key,index,muted){
  if(!animateArt||!action[step])return
- const draw=animateArt,offset=index===1?0:sequence(step).slice(0,index-1).reduce((v,x)=>v+durations[x]+.18,0)*1000
+ const draw=animateArt,offset=index===1?0:sequence(step).slice(0,index-1).reduce((v,x)=>v+durations[x]+.13,0)*1000
  cancelAnimationFrame(frame)
  const begin=performance.now()
  function update(now){
    if(token!==id||draw!==animateArt)return
+   if(paused){frame=requestAnimationFrame(update);return}
    let t=muted?(now-begin)*speed:Math.min(player.currentTime,durations[key])*1000
    draw(offset+t)
    if(offset+t<3100)frame=requestAnimationFrame(update)
@@ -344,7 +372,7 @@ let path=[from]
 if(id==='down'&&['stand','bow','fold'].includes(from))path.push('bend','kneel')
 if((id==='fold'||id==='stand')&&['down','sit'].includes(from))path.push('kneel','bend')
 if(from!==id)path.push(id)
-let poses=path.map(state),current=poses[0],az=angle??([3,4,5].includes(n)?1.22:0),startTime=performance.now(),dur=(path.length>2?760:1250)/speed
+let poses=path.map(state),current=poses[0],az=angle??([3,4,5].includes(n)?1.22:0),startTime=performance.now(),dur=path.length>2?710:1080
 expanded=false
 repaint=()=>{if(box.isConnected)draw(current,expanded,az,box)}
 function move(now){
@@ -354,23 +382,23 @@ if(i>=poses.length-1){current=poses.at(-1);repaint();return}
 current=poses[i].map((a,k)=>a+(poses[i+1][k]-a)*u)
 if(path[i]==='stand'&&path[i+1]==='raise'){for(let j of [15,24])current[j]+=.29*Math.sin(Math.PI*u)}
 if(path[i]==='raise'&&path[i+1]==='fold'){for(let j of [15,24])current[j]+=.17*Math.sin(Math.PI*u)}
-repaint();frame=requestAnimationFrame(move)}
+repaint()}
 let px
 canvas.onpointerdown=e=>{px=e.clientX;canvas.setPointerCapture(e.pointerId)}
 canvas.onpointermove=e=>{if(px==null)return;az+=(e.clientX-px)*.014;px=e.clientX;angle=az;repaint()}
 canvas.onpointerup=canvas.onpointercancel=()=>px=null
 box.querySelector('.rotate').onclick=()=>{az=Math.abs(az)<.4?1.48:0;angle=az;repaint()}
-move(startTime)
+animateArt=ms=>move(startTime+ms);animateArt(action[step]?0:10000)
 }
 window.addEventListener('resize',()=>repaint())
 function detail(b){expanded=!expanded;b.innerHTML=I(expanded?'out':'zoom');if(expanded&&run)toggle();if(model&&(!art||lower))repaint();else document.querySelector('#man').style.transform=expanded?'scale(2.25)':''}
 function go(i,play=true){
-if(i>=steps.length){show(`${head(names[prayer])}<div class="done"><div class="badge">${I('tick')}</div><h1>${parts[part]} аяктады</h1><p>${rounds} рекет аяктады.</p></div>`,null,dock(cta(part+1<parts.length?'Кийинки · '+parts[part+1]:'Башкы бет',part+1<parts.length?'choose(part+1)':'home()')+'<button class="plain" onclick="count(3)">Кайра баштоо</button>'));return}
-step=Math.max(0,i);let [n,t,k,r,a]=steps[step];if(lower&&(step===2||plan[step].id===22)){k=step==2?'Оң колуңузду сол билегиңиздин үстүнө коюп, киндиктен төмөн байлаңыз.':'Туруп, колуңузду киндиктен төмөн байлаңыз.';r=(plan[step].id===22?'Встаньте. ':'')+'Положите правую кисть поверх левого запястья ниже пупка.'}cue=lang=='ky'?k:r
+if(i>=steps.length){bookmark=null;show(`${head(names[prayer])}<div class="done"><div class="badge">${I('tick')}</div><h1>${parts[part]} аяктады</h1><p>${rounds} рекет аяктады.</p></div>`,null,dock(cta(part+1<parts.length?'Кийинки · '+parts[part+1]:'Башкы бет',part+1<parts.length?'choose(part+1)':'home()')+'<button class="plain" onclick="count(3)">Кайра баштоо</button>'));return}
+step=Math.max(0,i);bookmark={j:prayer,p:part,i:step,r:plan[step].round,total:steps.length};let [n,t,k,r,a]=steps[step];if(lower&&(step===2||plan[step].id===22)){k=step==2?'Оң колуңузду сол билегиңиздин үстүнө коюп, киндиктен төмөн байлаңыз.':'Туруп, колуңузду киндиктен төмөн байлаңыз.';r=(plan[step].id===22?'Встаньте. ':'')+'Положите правую кисть поверх левого запястья ниже пупка.'}cue=lang=='ky'?k:r
 if(!step){t=lang=='ky'?'Ниет · Үлгү':'Пример намерения';cue=niyet(part)}
-show(`${head(names[prayer]+' · '+parts[part],'choose(part)')}<div class="between"><b>${plan[step].round}-рекет</b><button class="mini" onclick="lessons(1)">${step+1} / ${steps.length} ${I('list')}</button></div><div class="bar"><i style="width:${100*(step+1)/steps.length}%"></i></div>
+show(`${head(names[prayer]+' · '+parts[part],'choose(part)')}<div class="between"><b>${plan[step].round}-рекет · ${rounds} рекет</b><button class="mini" onclick="lessons(1)">${step+1} / ${steps.length} ${I('list')}</button></div><div class="bar">${Array.from({length:rounds},(_,r)=>{let list=plan.filter(x=>x.round===r+1);return `<span><i style="width:${100*list.filter(x=>plan.indexOf(x)<=step).length/list.length}%"></i></span>`}).join('')}</div>
 <div class="stage"><button class="rotate" aria-label="Көрүнүштү өзгөртүү">3D ↻</button><div id="man" role="img" aria-label="${t}" class="${n<4?'upper':'lower'}" style="background-position:${n%2?100:0}% ${n%4>=2?100:0}%;scale:${n===3?'-1 1':'1'}"></div>${n==1||n==2?btn('zoom','detail(this)','Колду жакындан көрүү'):''}</div>
-<h2>${t}</h2><p>${cue||(lang=='ky'?'Угуп, кайталаңыз':'Слушайте и повторяйте')}</p><div class="arab" dir="rtl">${a}</div>`,null,`<div class="player"><div class="tools">${btn('repeat','mount(steps[step][0],true);start()','Кайталоо','')}<button aria-label="Мурунку кадам" onclick="go(step-1)" ${step?'':'disabled'}>${I('prev')}</button><button class="play" id="toggle" aria-label="Баштоо же токтотуу" onclick="toggle()">${I('play')}</button>${btn('next','go(step+1)','Кийинки кадам','')}<button onclick="rate(this)">${speed}×</button></div><div class="between"><small id="status">Тыныгуу</small><button class="primary" onclick="auto=!auto;this.textContent=mode()">${mode()}</button></div></div>`,'lesson')
+<h2>${t}</h2><p>${cue||(lang=='ky'?'Угуп, кайталаңыз':'Слушайте и повторяйте')}</p><div class="arab" lang="ar" dir="rtl">${a.split('۝')[0]}</div>`,null,`<div class="player"><div class="tools">${btn('repeat','go(step)','Кайталоо','')}<button aria-label="Мурунку кадам" onclick="go(step-1)" ${step?'':'disabled'}>${I('prev')}</button><button class="play" id="toggle" aria-label="Баштоо же токтотуу" onclick="toggle()">${I('play')}</button>${btn('next','go(step+1)','Кийинки кадам','')}<button onclick="rate(this)">${speed}×</button></div><div class="between"><small id="status">Тыныгуу</small><button class="primary" onclick="auto=!auto;save();this.textContent=mode()">${mode()}</button></div></div>`,'lesson')
 mount(n);if(play)start()}
 
 function lessons(from=0,rec=from===1?plan[step].round-1:0){if(!from)return catalog();
@@ -423,5 +451,73 @@ else if(round===2)span(41,type==='extra'?49:45)
 function sequence(i){return plan[i].keys}
 function catalog(){show('<h1>Сабактар</h1><p>Намазды жана бөлүктү тандаңыз.</p>'+prayers.map((units,j)=>'<h2 class="heading">'+names[j]+'</h2><div class="group">'+units.map(([t,r,id,kind],k)=>item('book',t+(kind==='extra'?' · кошумча':''),r+' рекет','prayer='+j+';buildLesson('+k+');lessons(3)')).join('')+'</div>').join(''),1)}
 
+let bookmark=null,pending=null,priorLabel='',speaking=false
+function save(){
+ try{localStorage.setItem('nur.v8',JSON.stringify({speed,auto,lang,practice,lower,bookmark}))}catch{}
+}
+function restore(){
+ try{
+ const o=JSON.parse(localStorage.getItem('nur.v8'))
+ if(!o)return
+ if([.8,1,1.2].includes(o.speed))speed=o.speed
+ if(o.lang==='ru')lang='ru'
+ auto=o.auto!==false;practice=o.practice===true;lower=o.lower===true
+ const b=o.bookmark
+ if(b&&[b.j,b.p,b.i].every(Number.isInteger)&&prayers[b.j]?.[b.p]){
+ prayer=b.j;buildLesson(b.p)
+ if(plan[b.i])bookmark={j:b.j,p:b.p,i:b.i,r:plan[b.i].round,total:plan.length}
+ }
+ }catch{}
+}
+function continueLesson(){
+ if(!bookmark)return
+ const {j,p,i}=bookmark
+ prayer=j;buildLesson(p);lastPose=null;angle=null;prime();go(i)
+}
+function cover(){
+ if(!bookmark)return `<div class="row">${I('sun')}Таңкы намаз</div><h1>Багымдат</h1><p>2 рекет сүннөт · 2 рекет парз</p><button onclick="enter(0)">${I('play')}Баштоо</button>`
+ const {j,p,i,r,total}=bookmark
+ return `<div class="row">Соңку сабак · ${i+1} / ${total}</div><button class="clear" aria-label="Сакталган кадамды тазалоо" onclick="bookmark=null;home()">×</button><h1>${names[j]}</h1><p>${prayers[j][p][0]} · ${r}-рекет</p><button onclick="continueLesson()">${I('play')}Улантуу</button>`
+}
+function gapFor(key,final,sec,intent){
+ return intent?(practice?3200:750):key.startsWith('ky')?(final?480:130):practice?Math.min(2900,Math.max(800,sec*520)):/^\d/.test(key)?270:220
+}
+function minutes(){
+ let seconds=0
+ plan.forEach(({keys},i)=>keys.forEach((k,j)=>seconds+=durations[k]+gapFor(k,j===keys.length-1,durations[k],i===0&&j===1)/1000))
+ return Math.round(seconds/speed/60)
+}
+function schedule(job){
+ pending=job;if(paused)return
+ job.since=performance.now();job.rate=speed
+ timer=setTimeout(()=>{if(job.id!==token||pending!==job||paused)return;pending=null;job.fn()},job.ms/speed)
+}
+function freeze(){
+ clearTimeout(timer)
+ pending.ms=Math.max(0,pending.ms-(performance.now()-pending.since)*pending.rate)
+}
+function toggle(){
+ const button=document.querySelector('#toggle'),status=document.querySelector('#status')
+ if(run){
+ priorLabel=status.textContent;paused=true;run=false
+ if(pending)freeze()
+ else if(speaking)ss.pause()
+ else player.pause()
+ button.innerHTML=I('play');status.textContent='Тыныгуу'
+ }else if(paused){
+ paused=false;run=true;button.innerHTML=I('pause');status.textContent=priorLabel
+ if(pending)schedule(pending)
+ else if(speaking)ss.resume()
+ else {let id=token;player.play().catch(()=>{if(id===token&&!paused)start()})}
+ }else start()
+}
+function changeSound(b){
+ sound=!sound;b.innerHTML=I(sound?'sound':'off')
+ player.muted=!sound
+ if(speaking&&!sound)ss.cancel()
+ let st=document.querySelector('#status')
+ if(run&&st)st.textContent=sound?'Угуңуз':'Үн өчүк'
+}
+restore()
 home()
 </script></html>
