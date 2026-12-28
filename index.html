@@ -118,6 +118,48 @@ button{touch-action:manipulation;user-select:none;-webkit-user-select:none}
 .labBottom>div button[aria-pressed=true]:before{background:var(--blue);width:21px}
 @media(max-height:700px){.labInner{padding:12px 15px}.labInner .segment{margin:9px 0}.labVideo{height:31dvh}.labInner p{margin:7px auto;font-size:15px}.labBottom{padding-top:7px}}
 .stage #man[hidden],.stage #man.live[hidden]{display:none!important}
+.stage #man.live .matView,.labVideo .matView{width:100%!important;height:auto!important;position:static;display:block;touch-action:pan-y;cursor:auto;aspect-ratio:1}
+.labVideo .matView{height:100%!important;object-fit:contain}
+.stage #man.live{mix-blend-mode:normal}
+.profile,.shortcuts,.dateLine,.qib,.now,.water,#washDots,.recLine{display:flex;align-items:center;gap:10px}
+.profile{margin:8px 0 12px}.profile .segment{flex:1;margin:0}
+.profile>button{font-size:14px;border-radius:14px;padding:0 12px;min-height:44px;background:white;color:#395887;gap:5px;font-weight:600}
+.profile>button[aria-pressed=true]{background:#ffe3a1;color:#63410c}
+.profile svg,.shortcuts svg{width:18px;height:18px}
+.now{width:100%;text-align:left;background:white;border-radius:19px;min-height:68px;padding:10px 14px;margin:14px 0 10px;font-size:15px}
+.now>b{color:var(--blue);font-variant-numeric:tabular-nums}
+.now>svg{width:15px}
+.now small{font-size:12px;display:block;margin-top:4px}
+.shortcuts button{flex:1;background:white;border-radius:15px;color:#265bb9;font-size:14px;min-height:47px;gap:6px;font-weight:600}
+.shortcuts{margin:10px 0}
+.dateLine{margin:14px 0;justify-content:space-between;font-size:15px;font-weight:600}
+.item select{flex:1;min-height:39px;border:none;background:white;color:var(--ink);font:inherit}
+.times .item{min-height:54px;padding-block:8px;font-variant-numeric:tabular-nums}
+.qib{border-radius:24px;padding:15px;background:#142d52;color:white;margin:15px 0;gap:16px}
+.qib p{font-size:14px;color:#edf3ff;margin:5px 0}
+.qib h2{font-size:18px;letter-spacing:-.35px}
+.dial{width:112px;height:112px;flex:none;border:1px solid #98afcb;position:relative;border-radius:50%;text-align:center;background:repeating-conic-gradient(#9ab5d8 0 1deg,transparent 1deg 15deg)}
+.dial:before{content:"";background:#142d52;position:absolute;inset:6px;border-radius:50%}
+.dial small{position:relative;top:6px;color:white}
+.dial i{position:absolute;left:calc(50% - 8px);top:8%;width:16px;height:84%;background:linear-gradient(#ffda93 50%,#718dbc 50%);clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)}
+.washCard,.drill{padding:24px 17px;text-align:center;background:white;border-radius:26px;margin:18px 0}
+.water{width:102px;height:102px;justify-content:center;background:#e6f3ff;border-radius:50%;margin:auto;color:var(--blue)}
+.water svg{width:50px;height:50px}
+#washDots{justify-content:center;margin:20px auto 0}
+#washDots span{background:#edf2fa;padding:12px 16px;border-radius:50%}
+#washDots .on{background:#11735c;color:white}
+.drill .plain{margin:16px auto 0;gap:6px;min-height:42px}
+#recResult{white-space:pre-line;margin-bottom:12px;color:#224f92;line-height:1.55}
+#recAudio audio{width:100%}
+.recLine{justify-content:space-between}.recLine button{font-weight:600;font-size:14px;min-height:40px;color:var(--blue)}
+.hero{min-height:205px;padding:19px 20px}
+.hero h1{margin:7px 0 4px}
+.hero p{margin-bottom:14px}
+.heading{margin-top:18px}
+.miniBack{min-height:40px;margin:0 auto;color:var(--blue);font-size:14px;font-weight:600}
+@media(max-width:360px){.dial{width:92px;height:92px}.now{gap:6px;padding:9px;font-size:14px}.profile>button{padding:0 8px}}
+.stage #man.live{mix-blend-mode:multiply}
+.dateLine+.bar{flex:none;height:5px}
 </style><main id="app"></main><script>/*The MIT License
 
 Copyright © 2010-2023 three.js authors
@@ -208,7 +250,7 @@ function start(first=0){if(!first&&action[step]&&animateArt)animateArt(poseTime=
 stop();let id=token;run=true;document.querySelector('#toggle').innerHTML=I('pause')
 let status=document.querySelector('#status'),keys=sequence(step),index=first,arab=document.querySelector('.arab'),whole=steps[step][4]
 function later(fn,ms){schedule({fn,ms,id})}
-function finish(){if(auto)go(step+1);else{stop();document.querySelector('#toggle').innerHTML=I('play');status.textContent='Кийинки кадам →'}}
+function finish(){if(auto)go(step+1);else{stop();document.querySelector('#toggle').innerHTML=I('play');status.textContent=kids?'Азамат! Кийинки →':'Кийинки кадам →'}}
 function playNext(){
 if(id!==token)return
 if(index>=keys.length){finish();return}
@@ -236,7 +278,7 @@ player.onerror=failed;player.play().catch(()=>{if(!paused&&index===liveIndex+1)f
 playNext()}
 function rhythm(f){return '<b>Угуу режими</b>'+segment(['Бирге окуу','Угуп кайталоо'],practice?1:0,i=>'practice='+!!i+';'+f)}
 function previewTrack(i,b){stop();for(let el of document.querySelectorAll('.sample'))el.textContent='Угуу';player.src=clips[i];player.muted=false;player.playbackRate=speed;playback=player;b.textContent='Угуп жатат';player.onended=player.onerror=()=>b.textContent='Угуу';player.play().catch(()=>b.textContent='Кайталоо')}
-function studio(from=false){show(`${head('Үндөр','settings('+from+')')}<h1>Үндөр</h1><div class="group sp">${[['ky200','Сүннөт · Ниет','Багымдат'],['ky201','Парз · Ниет','Багымдат'],['ky1','Нускама','George · Кыргызча'],['001001','Куран','Махмуд Халил аль-Хусари'],['ar1','Такбир жана дубалар','Brian · Арабча']].map(([id,t,d])=>`<div class="item"><span class="grow"><b>${t}</b><small>${d}</small></span><button class="mini sample" onclick="previewTrack('${id}',this)">Угуу</button></div>`).join('')}</div><p class="note">Нускама жана дубалар синтезделген. Курандын аудиосу <a href="https://everyayah.com/" target="_blank" rel="noopener">EveryAyah</a> сайтынан алынган. Айтылышын устаздан тактаңыз.</p>`)}
+function studio(from=false){show(`${head('Үндөр','settings('+from+')')}<h1>Үндөр</h1><div class="group sp">${[['ky200','Сүннөт · Ниет','Багымдат'],['ky201','Парз · Ниет','Багымдат'],[woman?'ky101':'ky1','Нускама','George · Кыргызча'],['001001','Куран','Махмуд Халил аль-Хусари'],['ar1','Такбир жана дубалар','Brian · Арабча']].map(([id,t,d])=>`<div class="item"><span class="grow"><b>${t}</b><small>${d}</small></span><button class="mini sample" onclick="previewTrack('${id}',this)">Угуу</button></div>`).join('')}</div><p class="note">Нускама жана дубалар синтезделген. Курандын аудиосу <a href="https://everyayah.com/" target="_blank" rel="noopener">EveryAyah</a> сайтынан алынган. Айтылышын устаздан тактаңыз.</p>`)}
 
 
 Object.assign(paths,{quran:'M2 5Q7 3 12 6Q17 3 22 5V19Q17 17 12 20Q7 17 2 19ZM12 6V20M5 9Q7 8 9 10M15 10Q17 8 19 9M5 13Q7 12 9 14M15 14Q17 12 19 13',dusk:'M4 18h16M3 21h18M6 15a6 6 0 1112 0M12 2v2M3 7l2 2m14 0 2-2M2 14h1m18 0h1',next:'M5 5v14l11-7zM19 5v14',prev:'M19 5v14L8 12zM5 5v14',pause:'M6 5h3.5v14H6zM14.5 5H18v14h-3.5z',list:'M8 6h13M8 12h13M8 18h13M3 6h.5M3 12h.5M3 18h.5',zoom:'M17 10a7 7 0 11-14 0 7 7 0 0114 0M15 15l6 6M7 10h6m-3-3v6',out:'M17 10a7 7 0 11-14 0 7 7 0 0114 0M15 15l6 6M7 10h6',shirt:'M8 3L2 7l3 5 2-1v10h10V11l2 1 3-5-6-4Q12 9 8 3Z',logo:'M21 15A9.9 9.9 0 019 2C-3 6 2 23 13 22Q19 21 21 15ZM16 2Q16 7 21 7Q16 7 16 12Q16 7 11 7Q16 7 16 2Z'})
@@ -251,24 +293,24 @@ const tile=k=>`<span class="tile ${k}">${I(k)}</span>`,end=t=>`<span class="end"
 const item=(k,t,d,f)=>`<button class="item" onclick="${f}">${tile(k)}<span class="grow"><b>${t}</b></span>${end(d)}</button>`
 const tick=on=>`<span class="check ${on?'checked':''}">${on?I('tick'):''}</span>`
 const segment=(opts,val,f)=>`<div class="segment">${opts.map((t,i)=>`<button aria-pressed="${i===val}" class="${i===val?'active':''}" onclick="${f(i)}">${t}</button>`).join('')}</div>`
-function show(s,n,footer='',cls='',keep=false){let y=scrollY;stop();save();if(cls!=='lesson'&&keepScreen)keepScreen.release().catch(()=>{});app.innerHTML=`<section class="${cls}">${s}</section>${footer}${n==null?'':nav(n)}`;scrollTo(0,keep?y:0)}
-function home(){lastPose=null;angle=null;prayer=0;buildLesson(0);checks.clear();show(`<header><span class="brand">${I('logo')}Нур</span>${soundBtn()}</header>
-<div class="hero">${cover()}</div>
-<div class="between heading"><h2>Беш убак намаз</h2></div>
+function show(s,n,footer='',cls='',keep=false){navToken++;if(coachOpen)endMic();let y=scrollY;stop();save();if(cls!=='lesson'&&keepScreen)keepScreen.release().catch(()=>{});app.innerHTML=`<section class="${cls}">${s}</section>${footer}${n==null?'':nav(n)}`;scrollTo(0,keep?y:0)}
+function home(){leaveTask();lastPose=null;angle=null;prayer=0;buildLesson(0);checks.clear();show(`<header><span class="brand">${I('logo')}Нур</span>${soundBtn()}</header>
+${models(0)}<div class="hero">${cover()}</div>${clockPreview()}${shortcuts()}
+<div class="between heading"><h2>${kids?'Бирге үйрөнөбүз':woman?'Аялдар үчүн':'Беш убак намаз'}</h2></div>
 <div class="group prayers">${names.map((t,j)=>`<button class="item" onclick="enter(${j})">${tile(['sun','day','dusk','eve','moon'][j])}<b class="grow">${t}</b><span class="end primary">${['2 + 2','4 + 4 + 2','4 + 4','3 + 2','4 + 4 + 2 + 3'][j]} ${I('right')}</span></button>`).join('')}</div>`,0)}
 const checklist=[['clock','Убакыт','Намаздын убактысы кирдиби?'],['comp','Кыбыла','Кыбылага жүз бурдуңузбу?'],['star','Тазалык','Денеңиз, кийимиңиз жана намаз окуй турган жер тазабы?'],['drop','Даарат','Дааратыңыз барбы?'],['shirt','Кийим','Аврат жерлер жабыкпы?']]
-function prep(keep=false){show(`${head(names[prayer])}<h1>Даярдык</h1><div class="between"><p>Ар бирин текшериңиз</p><b class="mini">${checks.size} / 5</b></div><div class="meter">${checklist.map((_,i)=>`<i class="${checks.has(i)?'on':''}"></i>`).join('')}</div><div class="group checklist">${checklist.map(([k,t,d],i)=>`<button class="item" aria-pressed="${checks.has(i)}" onclick="check(${i})">${tile(k)}<span class="grow"><b>${t}</b><small>${d}</small></span>${tick(checks.has(i))}</button>`).join('')}</div>`,null,dock(cta('Улантуу','choose()')+'<small>Машыгуу үчүн белгилебей эле өтсөңүз болот.</small>'),'',keep)}
+function prep(keep=false){show(`${head(names[prayer],taskDay>=0?'day(taskDay)':'home()')}<h1>Даярдык</h1><div class="between"><p>Ар бирин текшериңиз</p><b class="mini">${checks.size} / 5</b></div><div class="meter">${checklist.map((_,i)=>`<i class="${checks.has(i)?'on':''}"></i>`).join('')}</div><div class="shortcuts"><button onclick="daily('prep()')">Убакыт · Кыбыла</button><button onclick="ablution('prep()')">Даарат</button></div><div class="group checklist">${checklist.map(([k,t,d],i)=>`<button class="item" aria-pressed="${checks.has(i)}" onclick="check(${i})">${tile(k)}<span class="grow"><b>${t}</b><small>${d}</small></span>${tick(checks.has(i))}</button>`).join('')}</div>`,null,dock(cta('Улантуу','choose()')+'<small>Машыгуу үчүн белгилебей эле өтсөңүз болот.</small>'),'',keep)}
 function check(i){checks.has(i)?checks.delete(i):checks.add(i);prep(true)}
 function positionPicker(f){return segment(['Көкүрөккө жакын','Киндиктен төмөн'],lower?1:0,i=>'lower='+!!i+';'+f)}
-function choose(j=0){let preserve=!!document.querySelector('.picker');buildLesson(j);show(`${head(names[prayer],'prep()')}<h1>Бөлүктү тандаңыз</h1><div class="sp">${parts.map((t,i)=>`<button class="choice ${i==part?'picked':''}" aria-pressed="${i==part}" onclick="choose(${i})"><span class="big">${i+1}</span><span class="grow"><b>${t}</b><small>${prayers[prayer][i][1]} рекет${prayers[prayer][i][3]==='extra'?' · кошумча':''}</small></span>${tick(i===part)}</button>`).join('')}</div>
-<div class="sp">${rhythm("choose(part)")}</div><b>Кол байлоо</b>${positionPicker("choose(part)")}<div class="group">${item('sound','Үн жана ылдамдык',(lang=='ky'?'Кыр':'Рус')+' · '+speed+'×','settings(true)')}${item('list','Кадамдар',steps.length,'lessons(2)')}</div><p class="note">Киндиктен төмөн байлоо 3D үлгүсүндө көрсөтүлөт. Ниеттин сөздөрү — үйрөнүү үчүн мисал.</p>`,null,dock(cta('Баштоо · ≈ '+minutes()+' мүн','count(3)','play')),'picker',preserve)}
+function choose(j=0){let preserve=!!document.querySelector('.picker');buildLesson(j);show(`${head(names[prayer],'prep()')}<h1>Бөлүктү тандаңыз</h1>${models(1)}<div class="sp">${parts.map((t,i)=>`<button class="choice ${i==part?'picked':''}" aria-pressed="${i==part}" onclick="choose(${i})"><span class="big">${i+1}</span><span class="grow"><b>${t}</b><small>${prayers[prayer][i][1]} рекет${prayers[prayer][i][3]==='extra'?' · кошумча':''}</small></span>${tick(i===part)}</button>`).join('')}</div>
+<div class="sp">${rhythm("choose(part)")}</div>${woman?"":`<b>Кол байлоо</b>${positionPicker("choose(part)")}`}<div class="group">${item('sound','Үн жана ылдамдык',(lang=='ky'?'Кыр':'Рус')+' · '+speed+'×','settings(true)')}${item('list','Кадамдар',steps.length,'lessons(2)')}</div><p class="note">${woman?'Аялдар үчүн · Ханафи · 3D':'Киндиктен төмөн байлоо 3D үлгүсүндө көрсөтүлөт.'} Ниеттин сөздөрү — үйрөнүү үчүн мисал.</p>`,null,dock(cta('Баштоо · ≈ '+minutes()+' мүн','count(3)','play')),'picker',preserve)}
 function count(n){lastPose=null;angle=null;stop();if(n===3)prime();app.innerHTML=`<section class="count"><b>${names[prayer]} · ${parts[part]}</b><div class="orbit">${n}</div><button onclick="choose(part)">Токтотуу</button></section>`;scrollTo(0,0);timer=setTimeout(()=>n?count(n-1):go(0),n?1000:450)}
 let lower=false,model=null,angle=null,expanded=false,frame=0,lastPose=null
 function createModel(){
 const T=THREE,V=(...args)=>new T.Vector3(...args),scene=new T.Scene(),cam=new T.OrthographicCamera(-1,1,1,-1,.01,20),renderer=new T.WebGLRenderer({antialias:true,alpha:true})
 renderer.setPixelRatio(Math.min(2,devicePixelRatio||1));renderer.outputColorSpace=T.SRGBColorSpace
 const group=(parent=scene,x=0,y=0,z=0)=>{let obj=new T.Group();parent.add(obj);obj.position.set(x,y,z);return obj}
-let mats={},skin=0xc68a65,hair=0x2d2221,top=0x20535c,rib=0x16434d,pants=0x343d50,cap=0xfffdf6
+let mats={},skin=0xc68a65,hair=0x2d2221,top=woman?0x624e77:0x20535c,rib=woman?0x47365c:0x16434d,pants=woman?0x543f66:0x343d50,cap=0xfffdf6
 function mesh(p,g,c,x=0,y=0,z=0){let a=new T.Mesh(g,mats[c]??=new T.MeshStandardMaterial({color:c,roughness:.85,side:T.DoubleSide}));a.position.set(x,y,z);p.add(a);return a}
 const sphere=new T.SphereGeometry(1,28,18)
 function ball(p,c,x,y,z,w,h,d){let a=mesh(p,sphere,c,x,y,z);a.scale.set(w,h,d);return a}
@@ -285,29 +327,67 @@ shape(torso,rib,[[.53,.102],[.555,.078],[.555,.063]],.86)
 ball(torso,pants,0,-.018,0,.164,.109,.102)
 ball(head,skin,0,0,0,.099,.128,.102)
 ball(head,skin,0,-.035,.028,.09,.098,.084)
-ball(head,hair,0,-.077,.034,.085,.071,.081)
+if(!woman)ball(head,hair,0,-.077,.034,.085,.071,.081)
 ball(head,skin,0,-.042,.047,.082,.066,.067)
-ball(head,hair,0,.013,-.032,.102,.118,.084)
+if(!woman)ball(head,hair,0,.013,-.032,.102,.118,.084)
 ball(head,skin,0,-.031,.11,.014,.03,.011)
 ball(head,skin,0,-.05,.118,.017,.012,.015)
 ball(head,0x7c443b,0,-.082,.112,.024,.003,.004)
-ball(head,0x342724,0,-.07,.111,.032,.007,.005)
-shape(head,cap,[[.038,.108],[.09,.105],[.104,.098],[.12,.076],[.132,.044],[.135,.001]],1.08)
+if(!woman)ball(head,0x342724,0,-.07,.111,.032,.007,.005)
+if(!woman){shape(head,cap,[[.038,.108],[.09,.105],[.104,.098],[.12,.076],[.132,.044],[.135,.001]],1.08)
 shape(head,0xd4dce8,[[.039,.109],[.046,.109]],1.08)
 shape(head,0xe5e8ee,[[.049,.108],[.051,.108]],1.08)
 shape(head,0xe5e8ee,[[.056,.108],[.058,.108]],1.08)
 for(let k=0;k<36;k++){let t=k*Math.PI/18;let loop=ball(head,0xe2e5eb,Math.sin(t)*.106,.071,Math.cos(t)*.1145,.002,.008,.0016);loop.rotation.y=t;loop.rotation.z=k%2?.47:-.47}
+}
+if(woman){
+ const veil=0xc3abc9,edge=0x886e9c
+ ball(head,veil,0,.009,-.013,.121,.151,.128)
+ ball(head,skin,0,-.026,.064,.079,.108,.056)
+ for(let side of [-1,1]){
+ let m=ball(head,veil,.089*side,-.034,.051,.033,.128,.066);m.rotation.z=-side*.15
+ }
+ ball(head,veil,0,.079,.062,.103,.048,.061)
+ shape(torso,veil,[[.33,.001],[.349,.123],[.414,.212],[.46,.235],[.52,.187],[.615,.121],[.664,.096]],.84)
+ shape(torso,edge,[[.405,.206],[.413,.214]],.85)
+ ball(head,veil,0,-.143,.01,.113,.055,.115)
+}
+let robe
+if(woman){
+ const g=new T.BufferGeometry(),indices=[],N=48,M=22
+ g.setAttribute('position',new T.BufferAttribute(new Float32Array((M+1)*N*3),3))
+ for(let i=0;i<M;i++)for(let j=0;j<N;j++){let a=i*N+j,b=i*N+(j+1)%N;indices.push(a,b,a+N,b,b+N,a+N)}
+ g.setIndex(indices)
+ let cloth=mesh(scene,g,top);cloth.frustumCulled=false
+ robe=(y,z,ky,kz,fy,fz,shift)=>{
+ let pos=g.attributes.position
+ for(let i=0;i<=M;i++){
+ let t=Math.max(0,(i-3)/(M-3)),u=Math.min(t*2,1),v=Math.max(0,t*2-1)
+ let h=(y+.10)*(1-u)+ky*(u-v)+fy*v,d=z*(1-u)+kz*(u-v)+fz*v
+ let blend=Math.max(0,Math.min(1,(t-.39)/.22))
+ let angle=Math.atan2(kz-z,y+.10-ky)*(1-blend)-Math.atan2(kz-fz,ky-fy+.04)*blend
+ const cap=Math.sin(Math.min(i,3)*Math.PI/6)
+ h+=.065*Math.sqrt(1-cap*cap)
+ for(let j=0;j<N;j++){
+ let a=j*2*Math.PI/N,frill=.009*t*Math.cos(12*a),r=cap*(.142+.026*t+frill)*Math.sin(a)
+ pos.setXYZ(i*N+j,-shift*(.16*u+.20*v)+cap*(.184+.06*t+frill)*Math.cos(a),Math.max(.012,h+r*Math.sin(angle)),d+r*Math.cos(angle))
+ }}
+ pos.needsUpdate=true;g.computeVertexNormals()
+ }
+}
+
 const limbs=[]
 for(const s of [-1,1]){
-ball(head,skin,s*.097,-.023,0,.017,.032,.018)
+if(!woman){ball(head,skin,s*.097,-.023,0,.017,.032,.018)
 ball(head,0xaa644e,s*.104,-.021,.011,.009,.018,.008)
 ball(head,hair,s*.087,-.02,.029,.009,.057,.016)
+}
 let brow=ball(head,hair,s*.04,.004,.098,.028,.005,.005);brow.rotation.y=s*.36;brow.rotation.z=s*.1
 let eye=ball(head,hair,s*.04,-.018,.104,.019,.0034,.0035);eye.rotation.y=s*.42
 let arm=rod(scene,top,.077,.058),fore=rod(scene,top,.061,.042),thigh=rod(scene,pants,.092,.07),shin=rod(scene,pants,.072,.049)
 ball(arm,top,0,0,0,.077,.24,.077);ball(fore,top,0,0,0,.061,.19,.061);shape(fore,rib,[[.85,.048],[1,.044]]);shape(fore,0x24505a,[[.88,.048],[.895,.048]])
 ball(shin,pants,0,0,0,.071,.16,.071)
-let foot=group(),hand=group()
+let foot=group(),hand=group();if(woman){foot.scale.set(.91,.93,.91);hand.scale.setScalar(.92)}
 ball(foot,skin,0,-.021,.049,.047,.043,.108);ball(foot,skin,0,-.035,.129,.051,.027,.062)
 for(let j=0;j<5;j++)ball(foot,skin,s*(j*.02-.04),-.042,.175-j*.006,.012,.016,.027)
 ball(hand,skin,0,.046,0,.044,.062,.021)
@@ -327,7 +407,11 @@ limbs.push({s,thigh,shin,arm,fore,hand,foot,thumb,fingers})
 }
 let canvas=document.createElement('canvas');canvas.width=canvas.height=128;let ctx=canvas.getContext('2d'),grad=ctx.createRadialGradient(64,64,2,64,64,64)
 grad.addColorStop(0,'rgba(25,40,64,.24)');grad.addColorStop(1,'rgba(25,40,64,0)');ctx.fillStyle=grad;ctx.fillRect(0,0,128,128)
-let shadow=new T.Mesh(new T.PlaneGeometry(1.13,1.5),new T.MeshBasicMaterial({transparent:true,map:new T.CanvasTexture(canvas),depthWrite:false}));shadow.rotation.x=-Math.PI/2;scene.add(shadow)
+let shadow=new T.Mesh(new T.PlaneGeometry(1.13,1.5),new T.MeshBasicMaterial({transparent:true,map:new T.CanvasTexture(canvas),depthWrite:false}));shadow.rotation.x=-Math.PI/2;shadow.position.y=.005;scene.add(shadow)
+let clothTexture=new T.CanvasTexture(carpet());clothTexture.colorSpace=T.SRGBColorSpace;clothTexture.anisotropy=4
+let mat=new T.Mesh(new T.PlaneGeometry(.82,1.47),new T.MeshBasicMaterial({map:clothTexture,transparent:true,side:T.DoubleSide}))
+mat.rotation.x=-Math.PI/2;mat.rotation.z=Math.PI;mat.position.set(0,-.004,.19);scene.add(mat)
+
 let poses={
 stand:[.925,0,0,.19,0,.49,.02,.067,0,0],
 raise:[.925,0,0,.15,0,.49,.02,.067,0,0],
@@ -340,9 +424,14 @@ sit:[.239,-.29,.052,.18,0,.074,.105,.132,-.333,1.29],
 right:[.239,-.29,.052,.025,-1.23,.074,.105,.132,-.333,1.29],
 left:[.239,-.29,.052,.025,1.23,.074,.105,.132,-.333,1.29]}
 function state(id){
-let v=poses[id].slice(),[y,z,x]=v
+let v=poses[id].slice()
+if(woman){
+ if(id==='bow'){v[2]=1.17;v[3]=.09}
+ if(id==='down'){v[0]=.417;v[2]=2.01;v[1]=-.075}
+}
+let [y,z,x]=v
 for(let s of [-1,1]){
-let r=s<0,h=lower?1.038:1.251
+let r=s<0,h=woman?1.297:lower?1.038:1.251
 let hands={
 stand:[.254,1.09,.008,.222,.819,.066,Math.PI,-s*1.55,0],
 raise:[.411,1.291,.126,.166,1.498,.024,0,0,0],
@@ -352,6 +441,12 @@ bend:[.251,.717,.287,.141,.474,.259,2.86,0,0],
 kneel:[.265,.682,.192,.175,.421,.338,2.61,0,0],
 down:[.30,.235,.294,.175,.025,.528,1.57,0,0],
 sit:[.219,.447,-.163,.117,.239,-.056,1.84,0,0]}
+if(woman)Object.assign(hands,{
+raise:[.265,1.146,.075,.185,1.32,.158,0,0,0],
+fold:[.212,1.108,.044,r?-.045:.104,h+(r?.01:-.01),r?.203:.163,0,0,s*1.51],
+bow:[.174,.843,.254,.104,.55,.097,2.49,-s*.29,0],
+down:[.215,.069,.262,.151,.029,.51,1.57,0,0],
+sit:[.184,.444,-.133,.103,.246,-.042,1.84,0,0]})
 let a=(hands[id]||hands.sit).slice();a[0]*=s;a[3]*=s
 if(id==='fold'){a[3]*=s;a[6]=0;a[7]=0}
 v.push(...a)}
@@ -359,8 +454,10 @@ return v}
 function draw(vals,zoom,az,size){
 let [y,z,x,tilt,turn,ky,kz,fy,fz,footAngle]=vals
 torso.position.set(0,y,z);torso.rotation.x=x;head.rotation.set(tilt,turn,0,'YXZ');torso.updateMatrixWorld(true)
+const shift=woman?Math.max(0,Math.min(1,(.42-y)/.18)):0
+if(woman)robe(y,z,ky,kz,fy,fz,shift)
 for(let [j,{s,thigh,shin,arm,fore,hand,foot,thumb,fingers}] of limbs.entries()){
-let hip=V(s*.091,y,z),knee=V(s*.098,ky,kz),ankle=V(s*.098,fy,fz)
+let hip=V(s*.091,y,z),knee=V(s*(woman?.07:.098)-shift*.09,ky,kz),ankle=V(s*(woman?.064:.098)-shift*.245,fy,fz)
 place(thigh,hip,knee);place(shin,knee,ankle);foot.position.copy(ankle);foot.rotation.x=footAngle
 let [ex,ey,ez,wx,wy,wz,rx,ry,rz]=vals.slice(10+j*9)
 let elbow=V(ex,ey,ez),wrist=V(wx,wy,wz),shoulder=torso.localToWorld(V(s*.187,.454,0))
@@ -374,12 +471,12 @@ fingers.forEach((f,k)=>{
  f.rotation.x=.035+folded*(.085+.023*k)+Math.max(0,Math.sin(rx*2-Math.PI))*.11
 })
 }
-let hgt=y+.85*Math.max(0,Math.cos(x)),pose=steps[step][0],focus=zoom?([.9,1.55,lower?1.04:1.25,.77,.201,.40][pose]??.48):Math.max(.33,hgt*.5)
+let hgt=y+.85*Math.max(0,Math.cos(x)),pose=steps[step][0],focus=zoom?([.9,1.55,lower?1.04:1.25,.77,.201,.40][pose]??.48):Math.max(.33,hgt*.5-.068)
 let {clientWidth:w,clientHeight:h}=size;if(!w||!h)return
-let ratio=w/h,view=zoom?Math.max([.66,.56,.54,.87,.57,.57][pose]||.66,(pose===3?.98:.72)/ratio):Math.max(hgt+.13,(x>.85?1.49:1.05)/ratio,.88)
+let ratio=w/h,view=zoom?Math.max([.66,.56,.54,.87,.57,.57][pose]||.66,(pose===3?.98:.72)/ratio):Math.max(hgt+.42,(x>.85?1.84:1.63)/ratio,1.15)
 let target=V(0,focus,zoom?([0,.015,.12,.24,.33,-.06][pose]||0):z*.45+Math.sin(x)*.26)
 cam.top=view/2;cam.bottom=-cam.top;cam.right=view*ratio/2;cam.left=-cam.right
-cam.position.copy(target).add(V(Math.sin(az)*4,zoom?.06:.52,Math.cos(az)*4));cam.lookAt(target);cam.updateProjectionMatrix()
+cam.position.copy(target).add(V(Math.sin(az)*4,zoom?.06:.79,Math.cos(az)*4));cam.lookAt(target);cam.updateProjectionMatrix()
 if(renderer.domElement.style.width!==w+'px'||renderer.domElement.style.height!==h+'px')renderer.setSize(w,h)
 renderer.render(scene,cam)}
 return {state,draw,canvas:renderer.domElement}}
@@ -408,11 +505,11 @@ const box=document.querySelector('.stage'),el=document.querySelector('#man')
 if(!box)return
 expanded=false
 const modeButton=box.querySelector('.rotate')
-const useDrawing=art&&!lower
+const useDrawing=art&&!lower&&!woman
 modeButton.textContent=useDrawing?'3D ↻':'↻'
 function change(){art=!art;box.querySelector('canvas')?.remove();box.querySelector('.toart')?.remove();el.hidden=false;el.style.transform='';let zoom=box.querySelector('.round');if(zoom)zoom.innerHTML=I('zoom');mount(n,true);if(action[step]&&animateArt)animateArt(poseTime)}
 if(!useDrawing){
-if(!lower){let b=document.createElement('button');b.className='toart';b.textContent='Сүрөт';b.onclick=change;box.append(b)}
+if(!lower&&!woman){let b=document.createElement('button');b.className='toart';b.textContent='Сүрөт';b.onclick=change;box.append(b)}
 mount3d(n,repeat);return}
 modeButton.onclick=change
 el.style.scale='1';el.style.transform='';el.className='live'
@@ -429,7 +526,7 @@ function paint(ms){
  const k=Math.round(p*(film[key].length-1))
  if(previous===key+k)return
  previous=key+k
- el.replaceChildren(bitmaps[key][k])
+ frameOnMat(el,bitmaps[key][k],key)
 }
 if(action[i])prepFrames(({fromSeat:'stand',unfold:'fold'})[action[i]]||action[i])
 if(action[i]==="stand"||action[i]==="fromSeat")prepFrames('join')
@@ -455,7 +552,7 @@ function mount3d(n,repeat=false){
 if(!repeat)cancelAnimationFrame(frame)
 let box=document.querySelector('.stage'),fallback=document.querySelector('#man')
 if(!box)return
-try{model??=createModel()}catch(e){if(!lower){art=true;box.querySelector('.toart')?.remove();mount(n,true);box.querySelector('.rotate').hidden=true}else{box.dataset.error='3D недоступно'}return}
+try{model??=createModel()}catch(e){if(woman){fallback.hidden=true;box.dataset.error='3D жеткиликсиз · WebGL';return}if(!lower){art=true;box.querySelector('.toart')?.remove();mount(n,true);box.querySelector('.rotate').hidden=true}else{box.dataset.error='3D недоступно'}return}
 let {canvas,state,draw}=model
 fallback.hidden=true;box.prepend(canvas)
 const ids=['stand','raise','fold','bow','down','sit','right','left'],id=ids[n]
@@ -489,12 +586,12 @@ box.querySelector('.rotate').onclick=()=>{az=Math.abs(az)<.4?1.48:0;angle=az;rep
 animateArt=ms=>move(startTime+ms);animateArt(action[step]?0:10000)
 }
 window.addEventListener('resize',()=>repaint())
-function detail(b){if(art&&!lower)return openLab(steps[step][0]-1,true);expanded=!expanded;b.innerHTML=I(expanded?'out':'zoom');if(expanded&&run)toggle();if(model&&(!art||lower))repaint();else document.querySelector('#man').style.transform=expanded?'scale(2.25)':''}
+function detail(b){if(art&&!lower&&!woman)return openLab(steps[step][0]-1,true);expanded=!expanded;b.innerHTML=I(expanded?'out':'zoom');if(expanded&&run)toggle();if(model&&(!art||lower||woman))repaint();else document.querySelector('#man').style.transform=expanded?'scale(2.25)':''}
 function go(i,play=true){
-if(i>=steps.length){bookmark=null;show(`${head(names[prayer])}<div class="done"><div class="badge">${I('tick')}</div><h1>${parts[part]} аяктады</h1><p>${rounds} рекет аяктады.</p></div>`,null,dock(cta(part+1<parts.length?'Кийинки · '+parts[part+1]:'Башкы бет',part+1<parts.length?'choose(part+1)':'home()')+'<button class="plain" onclick="count(3)">Кайра баштоо</button>'));return}
-step=Math.max(0,i);bookmark={j:prayer,p:part,i:step,r:plan[step].round,total:steps.length};let [n,t,k,r,a]=steps[step];if(lower&&(step===2||plan[step].id===22)){k=step==2?'Оң колуңузду сол билегиңиздин үстүнө коюп, киндиктен төмөн байлаңыз.':'Туруп, колуңузду киндиктен төмөн байлаңыз.';r=(plan[step].id===22?'Встаньте. ':'')+'Положите правую кисть поверх левого запястья ниже пупка.'}cue=lang=='ky'?k:r
+if(i>=steps.length){bookmark=null;show(`${head(names[prayer],taskDay>=0?'day(taskDay)':'home()')}<div class="done"><div class="badge">${I('tick')}</div><h1>${parts[part]} аяктады</h1><p>${rounds} рекет аяктады.</p></div>`,null,dock(cta(part+1<parts.length?'Кийинки · '+parts[part+1]:'Башкы бет',part+1<parts.length?'choose(part+1)':'home()')+'<button class="plain" onclick="count(3)">Кайра баштоо</button>'));return}
+step=Math.max(0,i);bookmark={j:prayer,p:part,i:step,r:plan[step].round,total:steps.length};let [n,t,k,r,a]=steps[step];if(!woman&&lower&&(step===2||plan[step].id===22)){k=step==2?'Оң колуңузду сол билегиңиздин үстүнө коюп, киндиктен төмөн байлаңыз.':'Туруп, колуңузду киндиктен төмөн байлаңыз.';r=(plan[step].id===22?'Встаньте. ':'')+'Положите правую кисть поверх левого запястья ниже пупка.'}cue=lang=='ky'?k:r
 if(!step){t=lang=='ky'?'Ниет · Үлгү':'Пример намерения';cue=niyet(part)}
-show(`${head(names[prayer]+' · '+parts[part],'choose(part)')}<div class="between"><b>${plan[step].round}-рекет · ${rounds} рекет</b><button class="mini" onclick="lessons(1)">${step+1} / ${steps.length} ${I('list')}</button></div><div class="bar">${Array.from({length:rounds},(_,r)=>{let list=plan.filter(x=>x.round===r+1);return `<span><i style="width:${100*list.filter(x=>plan.indexOf(x)<=step).length/list.length}%"></i></span>`}).join('')}</div>
+show(`${head(names[prayer]+' · '+parts[part],taskDay>=0?'day(taskDay)':'choose(part)')}<div class="between"><b>${plan[step].round}-рекет · ${rounds} рекет</b><button class="mini" onclick="lessons(1)">${step+1} / ${steps.length} ${I('list')}</button></div><div class="bar">${Array.from({length:rounds},(_,r)=>{let list=plan.filter(x=>x.round===r+1);return `<span><i style="width:${100*list.filter(x=>plan.indexOf(x)<=step).length/list.length}%"></i></span>`}).join('')}</div>
 <div class="stage"><button class="rotate" aria-label="Көрүнүштү өзгөртүү">3D ↻</button><div id="man" role="img" aria-label="${t}" class="${n<4?'upper':'lower'}" style="background-position:${n%2?100:0}% ${n%4>=2?100:0}%;scale:${n===3?'-1 1':'1'}"></div>${n>=1&&n<=5?btn('zoom','detail(this)',tr('Жакындан көрүү','Посмотреть ближе')):''}</div>
 <h2>${t}</h2><p>${cue||(lang=='ky'?'Угуп, кайталаңыз':'Слушайте и повторяйте')}</p><div class="arab" lang="ar" dir="rtl">${a.split('۝')[0]}</div>${ayahControls()}`,null,`<div class="player"><div class="tools">${btn('repeat',a.includes('۝')?'start(liveIndex)':'go(step)','Кайталоо','')}<button aria-label="Мурунку кадам" onclick="go(step-1)" ${step?'':'disabled'}>${I('prev')}</button><button class="play" id="toggle" aria-label="Баштоо же токтотуу" onclick="toggle()">${I('play')}</button>${btn('next','go(step+1)','Кийинки кадам','')}<button onclick="rate(this)">${speed}×</button></div><div class="between"><small id="status">Тыныгуу</small><button class="primary" onclick="auto=!auto;save();this.textContent=mode()">${mode()}</button></div></div>`,'lesson')
 poseTime=play?0:10000;liveIndex=0;mount(n);if(play)start();else if(action[step]&&animateArt)animateArt(poseTime)}
@@ -507,7 +604,7 @@ let f='settings('+from+',true)'
 show(`${from?head(names[prayer],'choose(part)'):''}<h1>${from?'Үн жана ылдамдык':'Жөндөөлөр'}</h1>
 <div class="sp"><b>Нускама тили</b>${segment(['Кыргызча','Русский'],lang=='ky'?0:1,i=>"lang='"+(i?'ru':'ky')+"';"+f)}<b>Окуу ылдамдыгы</b>${segment(['0.8×','1×','1.2×'],[.8,1,1.2].indexOf(speed),i=>'speed='+[.8,1,1.2][i]+';'+f)}</div>
 <div class="group">${[['sound','Үн',sound,'sound'],['play','Автоматтык өтүү',auto,'auto']].map(([k,t,v,key])=>`<button class="item" role="switch" aria-checked="${v}" onclick="${key}=!${key};${f}">${tile(k)}<b class="grow">${t}</b><span class="switch ${v?'on':''}"></span></button>`).join('')}</div>
-<div class="sp">${rhythm(f)}<b>Кол байлоо</b>${positionPicker(f)}</div><div class="group sp">${item('sound','Үндөр','Кыргызча · Арабча','studio('+from+')')}</div><p class="note">Кыргызча нускамалар жана арабча окуу файлда сакталган. Айтылышын устаздан тактаңыз.</p><a class="source" href="https://muftiyat.kg/ru/article/zhalpy/bagymdat-namazynyn-okulushu/" target="_blank" rel="noopener">Булак · Кыргызстан мусулмандарынын дин башкармалыгы ↗</a>`,from?null:3,from?dock(cta('Даяр','choose(part)')):'','',keep)}
+<div class="sp">${rhythm(f)}${woman?'':`<b>Кол байлоо</b>${positionPicker(f)}`}</div><div class="group sp">${item('sound','Үндөр','Кыргызча · Арабча','studio('+from+')')}</div><p class="note">Кыргызча нускамалар жана арабча окуу файлда сакталган. Айтылышын устаздан тактаңыз.</p><a class="source" href="https://muftiyat.kg/ru/article/zhalpy/bagymdat-namazynyn-okulushu/" target="_blank" rel="noopener">Булак · Кыргызстан мусулмандарынын дин башкармалыгы ↗</a>`,from?null:3,from?dock(cta('Даяр','choose(part)')):'','',keep)}
 let prayer=0,detailUnit,rounds,plan=[]
 const templates=steps.slice(),baseMotion={...action}
 const moreSuras=[
@@ -522,8 +619,8 @@ for(let round=1;round<=rounds;round++){
 function put(id,keys,row,motion=baseMotion[id]){
 let ix=steps.length
 if(motion)action[ix]=motion
-steps.push(row||templates[id])
-plan.push({id,keys:keys||baseAudio(id),round})
+steps.push(genderRow(row||templates[id],id))
+plan.push({id,keys:(keys||baseAudio(id)).map(k=>woman&&k==="ky1"?"ky101":k),round})
 }
 function span(a,b){for(let k=a;k<=b;k++)put(k)}
 if(round===1){put(0,['ky0','ky'+detailUnit[2]]);span(1,3)}
@@ -547,16 +644,19 @@ else if(round===2)span(41,type==='extra'?49:45)
 }
 }
 function sequence(i){return plan[i].keys}
-function catalog(){show('<h1>Сабактар</h1>'+labLink()+'<p>Намазды жана бөлүктү тандаңыз.</p>'+prayers.map((units,j)=>'<h2 class="heading">'+names[j]+'</h2><div class="group">'+units.map(([t,r,id,kind],k)=>item('book',t+(kind==='extra'?' · кошумча':''),r+' рекет','prayer='+j+';buildLesson('+k+');lessons(3)')).join('')+'</div>').join(''),1)}
+function catalog(){show((taskDay>=0?head('Сабактар','day(taskDay)'):'<h1>Сабактар</h1>')+shortcuts()+labLink()+'<p>Намазды жана бөлүктү тандаңыз.</p>'+prayers.map((units,j)=>'<h2 class="heading">'+names[j]+'</h2><div class="group">'+units.map(([t,r,id,kind],k)=>item('book',t+(kind==='extra'?' · кошумча':''),r+' рекет','prayer='+j+';buildLesson('+k+');lessons(3)')).join('')+'</div>').join(''),1)}
 
 let bookmark=null,pending=null,priorLabel='',speaking=false
 function save(){
- try{localStorage.setItem('nur.v8',JSON.stringify({speed,auto,lang,practice,lower,bookmark}))}catch{}
+ try{localStorage.setItem('nur.v8',JSON.stringify({speed,auto:taskAuto??auto,lang,practice,lower,bookmark,woman,kids,city,oldPrefs,days:[...planDone]}))}catch{}
 }
 function restore(){
  try{
  const o=JSON.parse(localStorage.getItem('nur.v8'))
  if(!o)return
+ woman=o.woman===true;kids=o.kids===true;oldPrefs=o.oldPrefs
+ if(Number.isInteger(o.city)&&cities[o.city])city=o.city
+ if(Array.isArray(o.days))planDone=new Set(o.days.filter(n=>Number.isInteger(n)&&n>=0&&n<30))
  if([.8,1,1.2].includes(o.speed))speed=o.speed
  if(o.lang==='ru')lang='ru'
  auto=o.auto!==false;practice=o.practice===true;lower=o.lower===true
@@ -626,13 +726,13 @@ let sura=0,verseIndex=0,cycles=3,iteration=1,conceal=false,drillState='',waitVer
 function library(){
  show(`<header><span class="brand">${I('quran')}Сүрөлөр</span></header><div class="intro"><div class="row">${I('repeat')}Аяттарды жаттоо</div><h2>Угуп, кайталаңыз</h2><p>Ар бир аятты 1, 3 же 5 жолу угуңуз. Текстти жашырып, жатка айтып көрүңүз.</p></div><div class="group sp">${suras.map(({title,num,lines},i)=>`<button class="item" onclick="study(${i})"><span class="num">${num}</span><b class="grow">${title}</b>${end(lines.length+' аят')}</button>`).join('')}</div><p class="note">Куран окуган — Махмуд Халил аль-Хусари.</p>`,2)
 }
-function study(i){
- sura=i;verseIndex=0;iteration=1;drillState='';conceal=false;waitVerse=false
+function study(i,v=0){
+ sura=i;verseIndex=v;iteration=1;drillState='';conceal=false;waitVerse=false
  const s=suras[i]
- show(`<header>${btn('back','library()','Артка')}<span>${s.title} · ${s.lines.length} аят</span><button class="round" onclick="rate(this)" aria-label="Ылдамдык">${speed}×</button></header>
+ show(`<header>${btn('back',taskDay>=0?'day(taskDay)':'library()','Артка')}<span>${s.title} · ${s.lines.length} аят</span><button class="round" onclick="rate(this)" aria-label="Ылдамдык">${speed}×</button></header>
  <div class="study-row"><b>Ар бир аят</b>${segment(['1×','3×','5×'],[1,3,5].indexOf(cycles),k=>'setCycles('+[1,3,5][k]+',this)')}</div>
  <div class="study-row"><small>Аятты тандаңыз</small><button class="primary" onclick="hideText(this)">Текстти жашыруу</button></div>
- <div class="verseRows">${s.lines.map((x,j)=>`<button onclick="playVerse(${j})" aria-label="${j+1}-аят" aria-pressed="${j===0}"><span class="num">${j+1}</span><span class="words" lang="ar" dir="rtl">${x}</span><span class="hiddenText">Жатка айтыңыз</span></button>`).join('')}</div>`,null,`<div class="player study-player"><div id="verseStatus" aria-live="polite"></div><div class="tools">${btn('repeat','playVerse(verseIndex)','Аятты кайталоо','')}<button id="vp" onclick="playVerse(verseIndex-1)" aria-label="Мурунку аят">${I('prev')}</button><button id="vplay" class="play" onclick="pauseVerse()" aria-label="Угуу же токтотуу">${I('play')}</button><button id="vn" onclick="playVerse(verseIndex+1)" aria-label="Кийинки аят">${I('next')}</button><button id="vsound" onclick="changeSound(this)" aria-label="Үн">${I(sound?'sound':'off')}</button></div></div>`,'study')
+ <div class="verseRows">${s.lines.map((x,j)=>`<button onclick="playVerse(${j})" aria-label="${j+1}-аят" aria-pressed="${j===0}"><span class="num">${j+1}</span><span class="words" lang="ar" dir="rtl">${x}</span><span class="hiddenText">Жатка айтыңыз</span></button>`).join('')}</div>`,null,`<div class="player study-player"><div class="recLine"><div id="verseStatus" aria-live="polite"></div><button onclick="coach()">Үнүмдү текшерүү</button></div><div class="tools">${btn('repeat','playVerse(verseIndex)','Аятты кайталоо','')}<button id="vp" onclick="playVerse(verseIndex-1)" aria-label="Мурунку аят">${I('prev')}</button><button id="vplay" class="play" onclick="pauseVerse()" aria-label="Угуу же токтотуу">${I('play')}</button><button id="vn" onclick="playVerse(verseIndex+1)" aria-label="Кийинки аят">${I('next')}</button><button id="vsound" onclick="changeSound(this)" aria-label="Үн">${I(sound?'sound':'off')}</button></div></div>`,'study')
  syncVerse()
 }
 function hideText(b){
@@ -710,7 +810,7 @@ const posesGuide=[
 ]
 const tr=(kg,ru)=>lang==='ru'?ru:kg
 let lab,poseId,focusId,labFrame,labPct,labPlaying,labResume,labMotion,labSpeed=.5,framesReady=[]
-function labLink(){
+function labLink(){if(woman)return '<div class="group sp">'+item('play','Аялдар үчүн · Багымдат','3D','enter(0)')+'</div>';
  return `<button class="labLink" onclick="openLab(0,false)"><div class="grow"><small>${tr('5 кыймыл','5 движений')}</small><b>${tr('Кыймылдарды үйрөнүү','Разбор движений')}</b><span>${tr('Жакындан көрүү','Крупный план')} ${I('right')}</span></div><img alt="" src="${posePhotos[0]}"></button>`
 }
 function openLab(id,inLesson){
@@ -748,7 +848,7 @@ function renderLab(id,focus=0,moving=false){
 function paintLab(p){
  labPct=p;lab.querySelector('#seekPose').value=Math.round(p*1000)
  const box=lab.querySelector('.labVideo'),img=framesReady[Math.round(p*(framesReady.length-1))]
- if(box.firstChild!==img)box.replaceChildren(img)
+ if(box.want!==img)frameOnMat(box,img,posesGuide[poseId][0])
 }
 function stopLab(){labPlaying=false;cancelAnimationFrame(labFrame);lab.querySelector('#lp').innerHTML=I('play')}
 function playLab(){
@@ -764,6 +864,300 @@ function playLab(){
  labFrame=requestAnimationFrame(tick)
 }
 
+/*The MIT License (MIT)
+
+Copyright (c) 2016 Batoul Apps
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+*/
+!function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"function"==typeof define&&define.amd?define(["exports"],e):e((t="undefined"!=typeof globalThis?globalThis:t||self).adhan={})}(this,function(t){"use strict";function e(t,e,n){return(e=function(t){var e=function(t,e){if("object"!=typeof t||!t)return t;var n=t[Symbol.toPrimitive];if(void 0!==n){var r=n.call(t,e);if("object"!=typeof r)return r;throw new TypeError("@@toPrimitive must return a primitive value.")}return("string"===e?String:Number)(t)}(t,"string");return"symbol"==typeof e?e:e+""}(e))in t?Object.defineProperty(t,e,{value:n,enumerable:!0,configurable:!0,writable:!0}):t[e]=n,t}function n(t,e){var n=Object.keys(t);if(Object.getOwnPropertySymbols){var r=Object.getOwnPropertySymbols(t);e&&(r=r.filter(function(e){return Object.getOwnPropertyDescriptor(t,e).enumerable})),n.push.apply(n,r)}return n}function r(t){for(var r=1;r<arguments.length;r++){var i=null!=arguments[r]?arguments[r]:{};r%2?n(Object(i),!0).forEach(function(n){e(t,n,i[n])}):Object.getOwnPropertyDescriptors?Object.defineProperties(t,Object.getOwnPropertyDescriptors(i)):n(Object(i)).forEach(function(e){Object.defineProperty(t,e,Object.getOwnPropertyDescriptor(i,e))})}return t}const i={Shafi:"shafi",Hanafi:"hanafi"};const a={MiddleOfTheNight:"middleofthenight",SeventhOfTheNight:"seventhofthenight",TwilightAngle:"twilightangle",recommended:t=>t.latitude>48?a.SeventhOfTheNight:a.MiddleOfTheNight};class s{constructor(t,e){this.latitude=t,this.longitude=e}}const o={Nearest:"nearest",Up:"up",None:"none"};function h(t,e){const n=t.getFullYear(),r=t.getMonth(),i=t.getDate()+e,a=t.getHours(),s=t.getMinutes(),o=t.getSeconds();return new Date(n,r,i,a,s,o)}function u(t,e){return l(t,60*e)}function l(t,e){return new Date(t.getTime()+1e3*e)}function c(t){let e=arguments.length>1&&void 0!==arguments[1]?arguments[1]:o.Nearest;const n=t.getUTCSeconds();let r=n>=30?60-n:-1*n;return e===o.Up?r=60-n:e===o.None&&(r=0),l(t,r)}function d(t){return t%4==0&&(t%100!=0||t%400==0)}function g(t){let e=0;const n=[31,d(t.getFullYear())?29:28,31,30,31,30,31,31,30,31,30,31];for(let r=0;r<t.getMonth();r++)e+=n[r];return e+=t.getDate(),e}function m(t){return t instanceof Date&&!isNaN(t.valueOf())}function f(t){return t*Math.PI/180}function M(t){return 180*t/Math.PI}function p(t,e){return t-e*Math.floor(t/e)}function b(t){return p(t,360)}const w={General:"general",Ahmer:"ahmer",Abyad:"abyad"},A={meanSolarLongitude(t){const e=t;return b(280.4664567+36000.76983*e+3032e-7*Math.pow(e,2))},meanLunarLongitude:t=>b(218.3165+481267.8813*t),ascendingLunarNodeLongitude(t){const e=t;return b(125.04452-1934.136261*e+.0020708*Math.pow(e,2)+Math.pow(e,3)/45e4)},meanSolarAnomaly(t){const e=t;return b(357.52911+35999.05029*e-1537e-7*Math.pow(e,2))},solarEquationOfTheCenter(t,e){const n=t,r=f(e);return(1.914602-.004817*n-14e-6*Math.pow(n,2))*Math.sin(r)+(.019993-101e-6*n)*Math.sin(2*r)+289e-6*Math.sin(3*r)},apparentSolarLongitude(t,e){const n=t,r=125.04-1934.136*n;return b(e+A.solarEquationOfTheCenter(n,A.meanSolarAnomaly(n))-.00569-.00478*Math.sin(f(r)))},meanObliquityOfTheEcliptic(t){const e=t;return 23.439291-.013004167*e-1.639e-7*Math.pow(e,2)+5.036e-7*Math.pow(e,3)},apparentObliquityOfTheEcliptic(t,e){const n=125.04-1934.136*t;return e+.00256*Math.cos(f(n))},meanSiderealTime(t){const e=t;return b(280.46061837+360.98564736629*(36525*e+2451545-2451545)+387933e-9*Math.pow(e,2)-Math.pow(e,3)/3871e4)},nutationInLongitude(t,e,n,r){const i=e,a=n,s=r;return-17.2/3600*Math.sin(f(s))-1.32/3600*Math.sin(2*f(i))-.23/3600*Math.sin(2*f(a))+.21/3600*Math.sin(2*f(s))},nutationInObliquity(t,e,n,r){const i=e,a=n,s=r;return 9.2/3600*Math.cos(f(s))+.57/3600*Math.cos(2*f(i))+.1/3600*Math.cos(2*f(a))-.09/3600*Math.cos(2*f(s))},altitudeOfCelestialBody(t,e,n){const r=t,i=e,a=n,s=Math.sin(f(r))*Math.sin(f(i)),o=Math.cos(f(r))*Math.cos(f(i))*Math.cos(f(a));return M(Math.asin(s+o))},approximateTransit(t,e,n){const r=t,i=p((n+-1*r-e)/360,1),a=p((12-r/15)/24,1);return i-a>.5?i-1:a-i>.5?i+1:i},correctedTransit(t,e,n,r,i,a){const s=t,o=r,h=i,u=a,l=-1*e,c=b(n+360.985647*s),d=b(A.interpolateAngles(o,h,u,s));var g;return 24*(s+((g=c-l-d)>=-180&&g<=180?g:g-360*Math.round(g/360))/-360)},correctedHourAngle(t,e,n,r,i,a,s,o,h,u,l){const c=t,d=e,g=i,m=a,p=s,w=o,j=h,T=u,S=l,v=-1*n.longitude,y=Math.sin(f(d))-Math.sin(f(n.latitude))*Math.sin(f(j)),D=Math.cos(f(n.latitude))*Math.cos(f(j)),O=M(Math.acos(y/D)),N=r?c+O/360:c-O/360,P=b(g+360.985647*N),C=b(A.interpolateAngles(m,p,w,N)),L=A.interpolate(j,T,S,N),F=P-v-C;return 24*(N+(A.altitudeOfCelestialBody(n.latitude,L,F)-d)/(360*Math.cos(f(L))*Math.cos(f(n.latitude))*Math.sin(f(F))))},interpolate(t,e,n,r){const i=t-e,a=n-t;return t+r/2*(i+a+r*(a-i))},interpolateAngles(t,e,n,r){const i=b(t-e),a=b(n-t);return t+r/2*(i+a+r*(a-i))},julianDay(t,e,n){let r=arguments.length>3&&void 0!==arguments[3]?arguments[3]:0;const i=Math.trunc,a=i(e>2?t:t-1),s=i(e>2?e:e+12),o=n+r/24,h=i(a/100),u=i(2-h+i(h/4));return i(365.25*(a+4716))+i(30.6001*(s+1))+o+u-1524.5},julianCentury:t=>(t-2451545)/36525,seasonAdjustedMorningTwilight(t,e,n,r){const i=75+28.65/55*Math.abs(t),a=75+19.44/55*Math.abs(t),s=75+32.74/55*Math.abs(t),o=75+48.1/55*Math.abs(t),h=function(){const r=A.daysSinceSolstice(e,n,t);return r<91?i+(a-i)/91*r:r<137?a+(s-a)/46*(r-91):r<183?s+(o-s)/46*(r-137):r<229?o+(s-o)/46*(r-183):r<275?s+(a-s)/46*(r-229):a+(i-a)/91*(r-275)}();return l(r,Math.round(-60*h))},seasonAdjustedEveningTwilight(t,e,n,r,i){let a,s,o,h;i===w.Ahmer?(a=62+17.4/55*Math.abs(t),s=62-7.16/55*Math.abs(t),o=62+5.12/55*Math.abs(t),h=62+19.44/55*Math.abs(t)):i===w.Abyad?(a=75+25.6/55*Math.abs(t),s=75+7.16/55*Math.abs(t),o=75+36.84/55*Math.abs(t),h=75+1.488*Math.abs(t)):(a=75+25.6/55*Math.abs(t),s=75+2.05/55*Math.abs(t),o=75-9.21/55*Math.abs(t),h=75+6.14/55*Math.abs(t));const u=function(){const r=A.daysSinceSolstice(e,n,t);return r<91?a+(s-a)/91*r:r<137?s+(o-s)/46*(r-91):r<183?o+(h-o)/46*(r-137):r<229?h+(o-h)/46*(r-183):r<275?o+(s-o)/46*(r-229):s+(a-s)/91*(r-275)}();return l(r,Math.round(60*u))},daysSinceSolstice(t,e,n){let r;const i=d(e)?173:172,a=d(e)?366:365;return n>=0?(r=t+10,r>=a&&(r-=a)):(r=t-i,r<0&&(r+=a)),r}};class j{constructor(t){const e=A.julianCentury(t),n=A.meanSolarLongitude(e),r=A.meanLunarLongitude(e),i=A.ascendingLunarNodeLongitude(e),a=f(A.apparentSolarLongitude(e,n)),s=A.meanSiderealTime(e),o=A.nutationInLongitude(e,n,r,i),h=A.nutationInObliquity(e,n,r,i),u=A.meanObliquityOfTheEcliptic(e),l=f(A.apparentObliquityOfTheEcliptic(e,u));this.declination=M(Math.asin(Math.sin(l)*Math.sin(a))),this.rightAscension=b(M(Math.atan2(Math.cos(l)*Math.sin(a),Math.cos(a)))),this.apparentSiderealTime=s+3600*o*Math.cos(f(u+h))/3600}}class T{constructor(t,e){const n=A.julianDay(t.getFullYear(),t.getMonth()+1,t.getDate(),0);this.observer=e,this.solar=new j(n),this.prevSolar=new j(n-1),this.nextSolar=new j(n+1);const r=A.approximateTransit(e.longitude,this.solar.apparentSiderealTime,this.solar.rightAscension),i=-50/60;this.approxTransit=r,this.transit=A.correctedTransit(r,e.longitude,this.solar.apparentSiderealTime,this.solar.rightAscension,this.prevSolar.rightAscension,this.nextSolar.rightAscension),this.sunrise=A.correctedHourAngle(r,i,e,!1,this.solar.apparentSiderealTime,this.solar.rightAscension,this.prevSolar.rightAscension,this.nextSolar.rightAscension,this.solar.declination,this.prevSolar.declination,this.nextSolar.declination),this.sunset=A.correctedHourAngle(r,i,e,!0,this.solar.apparentSiderealTime,this.solar.rightAscension,this.prevSolar.rightAscension,this.nextSolar.rightAscension,this.solar.declination,this.prevSolar.declination,this.nextSolar.declination)}hourAngle(t,e){return A.correctedHourAngle(this.approxTransit,t,this.observer,e,this.solar.apparentSiderealTime,this.solar.rightAscension,this.prevSolar.rightAscension,this.nextSolar.rightAscension,this.solar.declination,this.prevSolar.declination,this.nextSolar.declination)}afternoon(t){const e=Math.abs(this.observer.latitude-this.solar.declination),n=t+Math.tan(f(e)),r=M(Math.atan(1/n));return this.hourAngle(r,!0)}}const S={AqrabBalad:"AqrabBalad",AqrabYaum:"AqrabYaum",Unresolved:"Unresolved"},v=t=>!isNaN(t.sunrise)&&!isNaN(t.sunset),y=function(t,e){let n=arguments.length>2&&void 0!==arguments[2]?arguments[2]:1,r=arguments.length>3&&void 0!==arguments[3]?arguments[3]:1;if(n>Math.ceil(182.5))return null;const i=new Date(e.getTime());i.setDate(i.getDate()+r*n);const a=h(i,1),s=new T(i,t),o=new T(a,t);return v(s)&&v(o)?{date:e,tomorrow:a,coordinates:t,solarTime:s,tomorrowSolarTime:o}:y(t,e,n+(r>0?0:1),-r)},D=(t,e,n)=>{const i=new T(e,r(r({},t),{},{latitude:n})),a=h(e,1),o=new T(a,r(r({},t),{},{latitude:n}));return v(i)&&v(o)?{date:e,tomorrow:a,coordinates:new s(n,t.longitude),solarTime:i,tomorrowSolarTime:o}:Math.abs(n)>=65?D(t,e,n-.5*Math.sign(n)):null};class O{constructor(t){let n=arguments.length>1&&void 0!==arguments[1]?arguments[1]:0,r=arguments.length>2&&void 0!==arguments[2]?arguments[2]:0,s=arguments.length>3&&void 0!==arguments[3]?arguments[3]:0,h=arguments.length>4&&void 0!==arguments[4]?arguments[4]:0;e(this,"madhab",i.Shafi),e(this,"highLatitudeRule",a.MiddleOfTheNight),e(this,"adjustments",{fajr:0,sunrise:0,dhuhr:0,asr:0,maghrib:0,isha:0}),e(this,"methodAdjustments",{fajr:0,sunrise:0,dhuhr:0,asr:0,maghrib:0,isha:0}),e(this,"polarCircleResolution",S.Unresolved),e(this,"rounding",o.Nearest),e(this,"shafaq",w.General),this.method=t,this.fajrAngle=n,this.ishaAngle=r,this.ishaInterval=s,this.maghribAngle=h,null===this.method&&(this.method="Other")}nightPortions(){switch(this.highLatitudeRule){case a.MiddleOfTheNight:return{fajr:.5,isha:.5};case a.SeventhOfTheNight:return{fajr:1/7,isha:1/7};case a.TwilightAngle:return{fajr:this.fajrAngle/60,isha:this.ishaAngle/60};default:throw"Invalid high latitude rule found when attempting to compute night portions: ".concat(this.highLatitudeRule)}}}const N={MuslimWorldLeague(){const t=new O("MuslimWorldLeague",18,17);return t.methodAdjustments.dhuhr=1,t},Egyptian(){const t=new O("Egyptian",19.5,17.5);return t.methodAdjustments.dhuhr=1,t},Karachi(){const t=new O("Karachi",18,18);return t.methodAdjustments.dhuhr=1,t},UmmAlQura:()=>new O("UmmAlQura",18.5,0,90),Dubai(){const t=new O("Dubai",18.2,18.2);return t.methodAdjustments=r(r({},t.methodAdjustments),{},{sunrise:-3,dhuhr:3,asr:3,maghrib:3}),t},MoonsightingCommittee(){const t=new O("MoonsightingCommittee",18,18);return t.methodAdjustments=r(r({},t.methodAdjustments),{},{dhuhr:5,maghrib:3}),t},NorthAmerica(){const t=new O("NorthAmerica",15,15);return t.methodAdjustments.dhuhr=1,t},Kuwait:()=>new O("Kuwait",18,17.5),Qatar:()=>new O("Qatar",18,0,90),Singapore(){const t=new O("Singapore",20,18);return t.methodAdjustments.dhuhr=1,t.rounding=o.Up,t},Tehran:()=>new O("Tehran",17.7,14,0,4.5),Turkey(){const t=new O("Turkey",18,17);return t.methodAdjustments=r(r({},t.methodAdjustments),{},{sunrise:-7,dhuhr:5,asr:4,maghrib:7}),t},Other:()=>new O("Other",0,0)},P={Fajr:"fajr",Sunrise:"sunrise",Dhuhr:"dhuhr",Asr:"asr",Maghrib:"maghrib",Isha:"isha",None:"none"};class C{constructor(t){return this.hours=Math.floor(t),this.minutes=Math.floor(60*(t-this.hours)),this.seconds=Math.floor(60*(t-(this.hours+this.minutes/60))*60),this}utcDate(t,e,n){return new Date(Date.UTC(t,e,n,this.hours,this.minutes,this.seconds))}}class L{constructor(t,e,n){this.coordinates=t,this.date=e,this.calculationParameters=n;let r,a,s,o,d,f,M,p,b=new T(e,t);s=new C(b.transit).utcDate(e.getFullYear(),e.getMonth(),e.getDate()),a=new C(b.sunrise).utcDate(e.getFullYear(),e.getMonth(),e.getDate()),d=new C(b.sunset).utcDate(e.getFullYear(),e.getMonth(),e.getDate());const w=h(e,1);let j=new T(w,t);const v=n.polarCircleResolution;if((!m(a)||!m(d)||isNaN(j.sunrise))&&v!==S.Unresolved){const n=((t,e,n)=>{const r={date:e,tomorrow:h(e,1),coordinates:n,solarTime:new T(e,n),tomorrowSolarTime:new T(h(e,1),n)};switch(t){case S.AqrabYaum:return y(n,e)||r;case S.AqrabBalad:{const t=n.latitude;return D(n,e,t-.5*Math.sign(t))||r}default:return r}})(v,e,t);b=n.solarTime,j=n.tomorrowSolarTime;const r=[e.getFullYear(),e.getMonth(),e.getDate()];s=new C(b.transit).utcDate(...r),a=new C(b.sunrise).utcDate(...r),d=new C(b.sunset).utcDate(...r)}o=new C(b.afternoon(function(t){switch(t){case i.Shafi:return 1;case i.Hanafi:return 2;default:throw"Invalid Madhab"}}(n.madhab))).utcDate(e.getFullYear(),e.getMonth(),e.getDate());const O=new C(j.sunrise).utcDate(w.getFullYear(),w.getMonth(),w.getDate()),N=(Number(O)-Number(d))/1e3;r=new C(b.hourAngle(-1*n.fajrAngle,!1)).utcDate(e.getFullYear(),e.getMonth(),e.getDate()),"MoonsightingCommittee"===n.method&&t.latitude>=55&&(p=N/7,r=l(a,-p));const P=function(){if("MoonsightingCommittee"===n.method)return A.seasonAdjustedMorningTwilight(t.latitude,g(e),e.getFullYear(),a);{const t=n.nightPortions().fajr;return p=t*N,l(a,-p)}}();if((isNaN(r.getTime())||P>r)&&(r=P),n.ishaInterval>0)M=u(d,n.ishaInterval);else{M=new C(b.hourAngle(-1*n.ishaAngle,!0)).utcDate(e.getFullYear(),e.getMonth(),e.getDate()),"MoonsightingCommittee"===n.method&&t.latitude>=55&&(p=N/7,M=l(d,p));const r=function(){if("MoonsightingCommittee"===n.method)return A.seasonAdjustedEveningTwilight(t.latitude,g(e),e.getFullYear(),d,n.shafaq);{const t=n.nightPortions().isha;return p=t*N,l(d,p)}}();(isNaN(M.getTime())||r<M)&&(M=r)}if(f=d,n.maghribAngle){const t=new C(b.hourAngle(-1*n.maghribAngle,!0)).utcDate(e.getFullYear(),e.getMonth(),e.getDate());d<t&&M>t&&(f=t)}const L=(n.adjustments.fajr||0)+(n.methodAdjustments.fajr||0),F=(n.adjustments.sunrise||0)+(n.methodAdjustments.sunrise||0),q=(n.adjustments.dhuhr||0)+(n.methodAdjustments.dhuhr||0),Y=(n.adjustments.asr||0)+(n.methodAdjustments.asr||0),x=(n.adjustments.maghrib||0)+(n.methodAdjustments.maghrib||0),I=(n.adjustments.isha||0)+(n.methodAdjustments.isha||0);this.fajr=c(u(r,L),n.rounding),this.sunrise=c(u(a,F),n.rounding),this.dhuhr=c(u(s,q),n.rounding),this.asr=c(u(o,Y),n.rounding),this.sunset=c(d,n.rounding),this.maghrib=c(u(f,x),n.rounding),this.isha=c(u(M,I),n.rounding)}timeForPrayer(t){return t===P.Fajr?this.fajr:t===P.Sunrise?this.sunrise:t===P.Dhuhr?this.dhuhr:t===P.Asr?this.asr:t===P.Maghrib?this.maghrib:t===P.Isha?this.isha:null}currentPrayer(){let t=arguments.length>0&&void 0!==arguments[0]?arguments[0]:new Date;return t>=this.isha?P.Isha:t>=this.maghrib?P.Maghrib:t>=this.asr?P.Asr:t>=this.dhuhr?P.Dhuhr:t>=this.sunrise?P.Sunrise:t>=this.fajr?P.Fajr:P.None}nextPrayer(){let t=arguments.length>0&&void 0!==arguments[0]?arguments[0]:new Date;return t>=this.isha?P.None:t>=this.maghrib?P.Isha:t>=this.asr?P.Maghrib:t>=this.dhuhr?P.Asr:t>=this.sunrise?P.Dhuhr:t>=this.fajr?P.Sunrise:P.Fajr}}t.CalculationMethod=N,t.CalculationParameters=O,t.Coordinates=s,t.HighLatitudeRule=a,t.Madhab=i,t.PolarCircleResolution=S,t.Prayer=P,t.PrayerTimes=L,t.Qibla=function(t){const e=new s(21.4225241,39.8261818),n=Math.sin(f(e.longitude)-f(t.longitude)),r=Math.cos(f(t.latitude))*Math.tan(f(e.latitude)),i=Math.sin(f(t.latitude))*Math.cos(f(e.longitude)-f(t.longitude));return b(M(Math.atan2(n,r-i)))},t.Rounding=o,t.Shafaq=w,t.SunnahTimes=class{constructor(t){const e=h(t.date,1),n=(new L(t.coordinates,e,t.calculationParameters).fajr.getTime()-t.maghrib.getTime())/1e3;this.middleOfTheNight=c(l(t.maghrib,n/2)),this.lastThirdOfTheNight=c(l(t.maghrib,n*(2/3)))}}});
+
+let textile,layer
+function carpet(){
+ if(textile)return textile
+ textile=document.createElement('canvas');textile.width=400;textile.height=720
+ const c=textile.getContext('2d')
+ c.fillStyle='#10544f';c.fillRect(0,16,400,688)
+ for(let i=3;i<400;i+=5){c.fillStyle=i%3?'#d2af73':'#ffe2a8';c.fillRect(i,2,3,18);c.fillRect(i,700,3,18)}
+ for(let i of [4,10,33,39,48]){c.strokeStyle=i===10?'#9d7845':'#f0ce8c';c.lineWidth=i===39?5:2;c.strokeRect(i,i+16,400-2*i,688-2*i)}
+ c.fillStyle='#efcf8a'
+ function star(x,y,r){c.beginPath();for(let i=0;i<16;i++){let a=i*Math.PI/8,d=i%2?r*.55:r;c.lineTo(x+d*Math.cos(a),y+d*Math.sin(a))}c.closePath();c.fill()}
+ for(let x=20;x<400;x+=24)for(let y of [38,682])star(x,y,10)
+ for(let y=62;y<680;y+=24)for(let x of [21,379])star(x,y,10)
+ for(let j=0;j<2;j++){c.save();c.translate(200,0);c.scale(j?-1:1,1);c.beginPath();c.moveTo(0,81);c.bezierCurveTo(44,142,118,127,121,218);c.lineTo(135,220);c.lineTo(135,638);c.lineTo(0,638);c.lineWidth=5;c.stroke();star(107,111,23);star(85,598,24);c.restore()}
+ c.globalAlpha=.18;star(200,374,76)
+ for(let i=18;i<703;i+=3){c.fillStyle='#fff';c.fillRect(0,i,400,.68)}
+ return textile
+}
+function frameOnMat(box,img,key){
+ if(!document.createElement){box.replaceChildren(img);return}
+ if(!box.paper){let a=box.paper=document.createElement('canvas');a.width=a.height=600;a.className='matView';box.replaceChildren(a)}
+ box.want=img
+ function render(){
+ if(box.want!==img||!box.isConnected)return
+ let c=box.paper.getContext('2d'),side=['bow','rise','kneel','down','sit','stand'].includes(key),seated=['right','left'].includes(key)
+ c.clearRect(0,0,600,600)
+ c.save();c.shadowBlur=9;c.shadowOffsetY=5;c.shadowColor='#102a4b35'
+ if(side){c.transform(1,0,-.25,1,70,482);c.translate(0,86);c.rotate(-Math.PI/2);c.drawImage(carpet(),0,0,86,527)}
+ else{c.transform(1,0,0,1,300,0);c.drawImage(carpet(),-155,seated?416:484,310,seated?173:101)}
+ c.restore()
+ if(!layer){layer=document.createElement('canvas');layer.width=layer.height=448}
+ const t=layer.getContext('2d',{willReadFrequently:true})
+ t.drawImage(img,0,0,448,448)
+ const region=t.getImageData(0,295,448,153),d=region.data
+ for(let i=0;i<d.length;i+=4){
+ let lo=Math.min(d[i],d[i+1],d[i+2]),hi=Math.max(d[i],d[i+1],d[i+2])
+ if(lo>191&&hi-lo<32){d[i+3]=Math.min(255,(255-lo)*3);d[i]=d[i+1]=d[i+2]=22}
+ }
+ t.putImageData(region,0,295)
+ c.drawImage(layer,side?22:24,3,552,552)
+ }
+ if(img.complete&&img.naturalWidth)render();else img.onload=render
+}
+
+const cities=[['Ош',40.514,72.816],['Бишкек',42.8746,74.5698],['Жалал-Абад',40.933,73.001],['Баткен',40.062,70.819],['Нарын',41.428,75.991],['Талас',42.522,72.243],['Каракол',42.49,78.39],['Өзгөн',40.77,73.30],['Кара-Суу',40.70,72.88]]
+let city=0,gps=null,dayShift=0,clockTimer,navToken=0,planDone=new Set(),woman=false,kids=false,selectedDay=0,routeBack='home()',taskDay=-1
+function scheduleAt(offset=0,now=new Date()){
+ const [name,lat,lon]=gps||cities[city],pos=new adhan.Coordinates(lat,lon)
+ const local=new Date(now.getTime()+(6+24*offset)*3600000)
+ const y=local.getUTCFullYear(),m=local.getUTCMonth(),d=local.getUTCDate()
+ const params=adhan.CalculationMethod.MuslimWorldLeague();params.madhab=adhan.Madhab.Hanafi
+ const pt=new adhan.PrayerTimes(pos,new Date(y,m,d,12),params)
+ const dates=[pt.fajr,pt.dhuhr,pt.asr,pt.maghrib,pt.isha]
+ return {name,dates,sun:pt.sunrise,angle:adhan.Qibla(pos),date:local.toISOString().slice(0,10).split('-').reverse().join('.')}
+}
+const hh=d=>new Date(+d+21600000).toISOString().slice(11,16)
+function clockPreview(){
+ const o=scheduleAt(),i=o.dates.findIndex(d=>+d>Date.now())
+ return `<button class="now" onclick="daily()">${tile('clock')}<span class="grow"><b>${o.name} · ${i<0?'Эртең · ':''}${names[Math.max(0,i)]}</b><small>Болжолдуу убакыт · Кыбыла</small></span><b>≈ ${hh(i<0?scheduleAt(1).dates[0]:o.dates[i])}</b>${I('right')}</button>`
+}
+function daily(back='home()',shift=0){
+ routeBack=back;dayShift=shift
+ const o=scheduleAt(shift),a=Math.round(o.angle)%360
+ show(`${head('Убакыт жана кыбыла',back)}
+ <div class="group"><label class="item">${tile('comp')}<select aria-label="Шаар" onchange="gps=null;city=+this.value;daily(routeBack,dayShift)">${gps?'<option selected disabled>GPS</option>':''}${cities.map(([n],i)=>`<option value="${i}" ${!gps&&i===city?'selected':''}>${n}</option>`).join('')}</select></label>
+ <button class="item primary" onclick="locate(this)">Жайгашкан жеримди колдонуу</button></div>
+ <div class="dateLine">${btn('prev','daily(routeBack,dayShift-1)','Мурунку күн')}<button onclick="daily(routeBack)">${shift===0?'Бүгүн · ':''}${o.date}</button>${btn('next','daily(routeBack,dayShift+1)','Кийинки күн')}</div>
+ <div class="group times">${names.map((name,i)=>`<div class="item">${tile(['sun','day','dusk','eve','moon'][i])}<b class="grow">${name}</b><b>${hh(o.dates[i])}</b></div>`).join('')}</div>
+ <p class="note">Күн чыгат · ${hh(o.sun)}. UTC+6 · Кыргызстан. Эсептик убакыт, MWL 18°/17°, аср — Ханафи. Муфтияттын календары менен тактаңыз.</p>
+ <a class="source" target="_blank" rel="noopener" href="https://muftiyat.kg/kg/calendar/${!gps&&city===0?'2/':''}">Муфтияттын календары ↗</a>
+ <div class="qib"><div class="dial"><small>Т</small><i style="transform:rotate(${a}deg)"></i></div><div class="grow"><h2>Кыбыла · ${a}°</h2><p>Географиялык түндүктөн саат жебеси боюнча. «Т» белгисин түндүккө буруңуз.</p></div></div>
+ <p class="note">Бул туруктуу багыт. Телефондун компасы менен салыштырыңыз. GPS координаттары сакталбайт.</p>`)
+}
+function locate(b){
+ if(!navigator.geolocation){b.textContent='GPS жок. Шаарды тандаңыз.';return}
+ b.disabled=true;b.textContent='Изделүүдө…'
+ const id=navToken
+ navigator.geolocation.getCurrentPosition(({coords:c})=>{
+ if(id!==navToken)return
+ if(c.latitude<39||c.latitude>43.5||c.longitude<69||c.longitude>81){b.textContent='Кыргызстандан шаар тандаңыз';b.disabled=false;return}
+ gps=['GPS',c.latitude,c.longitude];daily(routeBack,dayShift)
+ },()=>{b.disabled=false;b.textContent='GPS жеткиликсиз. Шаарды тандаңыз.'},{timeout:10000,maximumAge:300000})
+}
+const washList=[
+ ['Ниет','Даарат алууга ниет кылып, «Бисмилла» деп айтыңыз.',1,'Начните с намерения и произнесите «Бисмиллях».'],
+ ['Колдор','Эки колуңузду билекке чейин жууп, манжалардын арасын тазалаңыз.',3,'Вымойте кисти до запястий и между пальцами.'],
+ ['Ооз','Оозуңузду суу менен чайкаңыз.',3,'Прополощите рот.'],
+ ['Мурун','Оң колуңуз менен суу алып, сол колуңуз менен мурунду тазалаңыз.',3,'Наберите воду правой рукой и очистите нос левой.'],
+ ['Бет','Чач чыккан чектен ээкке чейин, эки кулактын ортосун толук жууңуз.',3,'Умойте лицо от линии волос до подбородка и от уха до уха.'],
+ ['Оң кол','Оң колуңузду чыканак менен кошо жууңуз.',3,'Вымойте правую руку до локтя включительно.'],
+ ['Сол кол','Сол колуңузду чыканак менен кошо жууңуз.',3,'Вымойте левую руку до локтя включительно.'],
+ ['Баш','Нымдуу колуңуз менен башыңызга масх тартыңыз.',1,'Протрите голову влажными руками.'],
+ ['Кулак','Сөөмөй менен кулактын ичин, баш бармак менен сыртын сүртүңүз.',1,'Протрите уши указательными пальцами изнутри и большими снаружи.'],
+ ['Оң бут','Оң бутуңузду кызыл ашык менен кошо жууп, манжалардын арасын тазалаңыз.',3,'Вымойте правую стопу, включая щиколотки и промежутки между пальцами.'],
+ ['Сол бут','Сол бутуңузду кызыл ашык менен кошо жууп, манжалардын арасын тазалаңыз.',3,'Вымойте левую стопу, включая щиколотки и промежутки между пальцами.']]
+let washIndex=0,washBack='home()',washCount=0
+function ablution(back='home()'){washBack=back;wash(0)}
+function wash(i){
+ washIndex=i;washCount=0
+ const title=head('Даарат',washBack),w=washList[i]
+ if(!w){show(title+`<div class="done"><div class="badge">${I('tick')}</div><h1>Сабак аяктады</h1><p>Даараттын тартибин өттүңүз.</p></div>`,null,dock(cta('Кайтуу',washBack)));return}
+ show(title+`<div class="dateLine"><b>${i+1} / ${washList.length}</b><span>${w[2]} жолу</span></div><div class="bar"><i style="width:${(i+1)/washList.length*100}%"></i></div><div class="washCard"><div class="water">${I('drop')}</div><h1>${w[0]}</h1><p>${tr(w[1],w[3])}</p><div id="washDots">${Array.from({length:w[2]},(_,j)=>`<span>${j+1}</span>`).join('')}</div></div>
+ <button class="primary" onclick="washListView()">Бардык кадамдар</button><p class="note">Бул үйрөнүү үчүн санагыч. Телефонду нымдуу кол менен кармабаңыз.</p>`,null,dock(cta(w[2]===1?'Кийинки кадам':'Аткардым · 1 / 3','countWash()')+`<button class="plain" onclick="wash(${i+1})">Санабай өтүү</button>`))
+}
+function countWash(){
+ const n=washList[washIndex][2]
+ if(++washCount>n||n===1)return wash(washIndex+1)
+ document.querySelectorAll('#washDots span')[washCount-1].className='on'
+ document.querySelector('.dock .cta').textContent=washCount===n?'Кийинки кадам':'Аткардым · '+(washCount+1)+' / '+n
+}
+function washListView(){show(head('Даарат','wash(washIndex)')+'<div class="group sp">'+washList.map(([a,b,n],j)=>item('drop',a,n+' жолу','wash('+j+')')).join('')+'</div><a class="source" href="https://muftiyat.kg/ru/article/zhalpy/daarat-aluu-tartibi/" target="_blank" rel="noopener">Муфтият · Даарат алуу тартиби ↗</a>')}
+
+const units30=[
+ ['Даарат','Даараттын тартибин карап чыгыңыз.','ablution("course()")'],
+ ['Убакыт жана кыбыла','Шаарды тандап, кыбыланын багытын табыңыз.','daily("course()")'],
+ ['Ниет','Багымдаттын ниетин кайталаңыз.',0],['Такбир','Колду көтөрүүнү машыгыңыз.',1],['Кол байлоо','Колдордун жайгашышын көрүңүз.',2],
+ ['Рүкү','Эңкейип, кайра турууну машыгыңыз.',13],['Сажда','Саждага барууну көрүңүз.',17],['Отуруу','Эки сажданын ортосунда отуруңуз.',19],
+ ['Сана','Сана дубасын угуп кайталаңыз.',2],['Тааввуз','Тааввузду кайталаңыз.',3],
+ ...[0,2,4,6].map((n,i)=>['Фатиха · '+(n+1)+(i===3?'':'–'+(n+2)),'Аяттарды үч жолу кайталаңыз.','study(0,'+n+')']),
+ ...['Каусар','Ихлас','Фалак','Нас'].map((n,i)=>[n,'Сүрөнү угуп, текстти жашырып көрүңүз.','study('+(i+1)+')']),
+ ['Рүкүнүн тасбихи','Тасбихти үч жолу айтыңыз.',14],['Сажданын тасбихи','Тасбихти үч жолу айтыңыз.',18],
+ ['Аттахият','Ар бир бөлүгүн угуп кайталаңыз.',42],['Салават','Салаватты угуп кайталаңыз.',46],['Дуба жана салам','Намазды аяктоону үйрөнүңүз.',50],
+ ...['Багымдат','Бешим','Аср','Шам','Куптан'].map((n,i)=>[n,'Бөлүктөрүн кезеги менен машыгыңыз.','enter('+i+')']),
+ ['Витир','Үчүнчү рекеттеги Кунут дубасын кайталаңыз.','prayer=4;choose(3)'],
+ ['Өз алдынча','Эсиңизден кайталап, анан сабак менен салыштырыңыз.','catalog()']]
+function course(){
+ let days=units30.map(([title],i)=>`<button class="item" onclick="day(${i})"><span class="num">${i+1}</span><b class="grow">${title}</b>${planDone.has(i)?tick(true):I('right')}</button>`)
+ show(head('30 күндүк программа')+`<div class="intro"><h2>${planDone.size} / 30 күн</h2><div class="bar"><i style="width:${planDone.size/30*100}%"></i></div><p>Өз темпиңизде үйрөнүңүз. Ар бир сабакты өзүңүз белгилеңиз.</p></div>`+['Даярдык жана кыймылдар','Дубалар жана сүрөлөр','Намазды машыгуу'].map((t,j)=>`<h2 class="heading">${t}</h2><div class="group">${days.slice([0,8,23][j],[8,23,30][j]).join('')}</div>`).join(''))
+}
+let taskAuto=null
+function leaveTask(){if(taskAuto!==null){auto=taskAuto;taskAuto=null}taskDay=-1}
+function day(i){leaveTask();
+ selectedDay=i;let [title,task]=units30[i],done=planDone.has(i)
+ show(head((i+1)+'-күн','course()')+`<div class="intro"><h2>${title}</h2><p>${task}</p></div><div class="group sp">${item('play','Сабакты ачуу','','practiceDay()')}</div>
+ <button class="item" onclick="markDay()">${tick(done)}${done?'Белгини алып салуу':'Аткардым'}</button>`,null,dock(cta(i===29?'Программа':'Кийинки күн',i===29?'course()':'day('+(i+1)+')')))
+}
+function markDay(){if(planDone.has(selectedDay))planDone.delete(selectedDay);else planDone.add(selectedDay);day(selectedDay)}
+function practiceDay(){
+ let i=selectedDay,a=units30[i][2];taskDay=i
+ if(typeof a==='number'){prayer=0;buildLesson(0);taskAuto=auto;auto=false;go(a);return}
+ if(i===0)return ablution('day(0)')
+ if(i===1)return daily('day(1)')
+ if(i>=10&&i<=13)return study(0,(i-10)*2)
+ if(i>=14&&i<=17)return study(i-13)
+ if(i>=23&&i<28)return enter(i-23)
+ if(i===28){prayer=4;choose(3);return}
+ catalog()
+}
+function chooseModel(i,f){
+ if(woman!==!!i){woman=!!i;model=null;angle=null;lastPose=null;art=true;lower=false}
+ if(f===1)choose(part);else if(f===2)settings();else home()
+}
+function models(f){
+ return `<div class="profile">${segment(['Эркек','Аял'],+woman,i=>'chooseModel('+i+','+f+')')}<button aria-pressed="${kids}" onclick="childMode(${f})">${I('star')}Балдар</button></div>`
+}
+let oldPrefs=null
+function childMode(f){
+ kids=!kids
+ if(kids){oldPrefs={auto,speed,practice};auto=false;speed=.8;practice=true}
+ else if(oldPrefs){({auto,speed,practice}=oldPrefs);oldPrefs=null}
+ chooseModel(+woman,f)
+}
+function smallCue(id,k){
+ if(lang==='ru')return k
+ return ({1:woman?'Колуңду ийниңе чейин көтөр.':'Колуңду кулагыңа чейин көтөр.',2:'Оң колуңду сол колуңдун үстүнө кой.',4:'Ук да, кайтала.',13:'Эңкей. Колуңду тизеңе кой.',14:'Үч жолу айт.',15:'Түз тур.',17:'Саждага бар.',18:'Үч жолу айт.',19:'Эми отур.',20:'Дагы бир сажда кыл.',21:'Үч жолу айт.',22:'Ордуңдан туруп, кол байла.',41:'Отур. Колуңду саныңа кой.',51:'Оңго салам бер.',52:'Солго салам бер.'})[id]||k
+}
+function genderRow(row,id){
+ let x=row.slice()
+ if(woman){
+ const alt={1:['Колуңузду ийинге чейин көтөрүңүз.','Поднимите кисти до уровня плеч.'],2:['Оң колуңузду сол колуңуздун үстүнө коюп, көкүрөккө кармаңыз.','Положите правую кисть поверх левой на груди.'],13:['Колуңуз тизеге жеткенче эңкейип, чыканакты денеге жакын кармаңыз.','Наклонитесь до касания коленей, держите локти ближе к телу.'],17:['Саждада колуңузду денеге жакын кармаңыз.','В земном поклоне держите руки ближе к телу.'],19:['Отуруп, бутуңузду оң жакка чыгарыңыз.','Сядьте, направив обе ноги вправо.'],22:['Туруп, колуңузду көкүрөккө байлаңыз.','Встаньте и сложите руки на груди.']}
+ const v=alt[id===20?17:id===41?19:id]
+ if(v&&x[2]){x[2]=v[0];x[3]=v[1]}
+ }
+ if(kids&&x[2])x[2]=smallCue(id,x[2])
+ return x
+}
+function shortcuts(){
+ return `<div class="shortcuts"><button onclick="ablution()">${I('drop')}Даарат</button><button onclick="course()">${I('book')}30 күн · ${planDone.size}/30</button></div>`
+}
+
+let recEngine=null,recorder=null,voiceStream=null,recUrl='',recTimer,recEpoch=0,coachOpen=false
+function endMic(){
+ ++recEpoch;clearTimeout(recTimer)
+ if(recEngine){recEngine.abort();recEngine=null}
+ if(recorder&&recorder.state!=='inactive')recorder.stop()
+ recorder=null;voiceStream?.getTracks().forEach(t=>t.stop());voiceStream=null
+ if(recUrl)URL.revokeObjectURL(recUrl);recUrl=''
+ coachOpen=false
+}
+function coach(){
+ let i=verseIndex
+ show(head(suras[sura].title+' · '+(i+1)+'-аят','study(sura,verseIndex)')+`<div class="card drill"><div class="arab" lang="ar" dir="rtl">${suras[sura].lines[i]}</div><button class="plain primary" onclick="reference(this)">${I('play')}Үлгүнү угуу</button></div>
+ <h2 class="heading">Өзүңүз окуп көрүңүз</h2>
+ <div id="recResult" role="status"></div>
+ <button class="cta" id="localRec" onclick="recordLocal()">Үнүмдү жазуу</button>
+ <p class="note">Жазуу ушул баракта гана сакталат. Чыкканда өчөт.</p>
+ <div id="recAudio"></div>
+ <div class="group sp"><button class="item" id="speechRec" onclick="recognizeArabic()">${tile('sound')}Арабча сөздөрдү текшерүү</button></div>
+ <p class="note">Текшерүүнү басканда браузер үнүңүздү таануу кызматына жөнөтүшү мүмкүн. Текст гана салыштырылат. Тажвид жана тыбыштар бааланбайт.</p>`)
+ coachOpen=true
+ if(!(window.SpeechRecognition||window.webkitSpeechRecognition)){let b=document.querySelector('#speechRec');b.disabled=true;b.textContent='Бул браузерде сөз таануу жок. Жазууну үлгү менен салыштырыңыз.'}
+}
+function result(t){document.querySelector('#recResult').textContent=t}
+function reference(b){
+ if(recEngine||voiceStream)return
+ const a=document.querySelector('#recAudio audio');if(a)a.pause()
+ stop();player.src=clips[suras[sura].keys[verseIndex]];player.playbackRate=speed;player.muted=false;playback=player;player.play().catch(()=>result('Үлгүнү кайра иштетиңиз.'))
+}
+function silence(){stop();document.querySelector('#recAudio audio')?.pause()}
+async function recordLocal(){
+ if(recorder?.state==='recording'){recorder.stop();return}
+ if(recEngine)return
+ if(!navigator.mediaDevices?.getUserMedia||!window.MediaRecorder)return result('Үн жазуу жеткиликсиз.')
+ silence();const b=document.querySelector('#localRec');b.disabled=true
+ let epoch=++recEpoch
+ try{
+ let stream=await navigator.mediaDevices.getUserMedia({audio:true})
+ if(epoch!==recEpoch){stream.getTracks().forEach(t=>t.stop());return}
+ voiceStream=stream
+ let r=recorder=new MediaRecorder(stream),data=[]
+ r.ondataavailable=e=>{if(e.data.size)data.push(e.data)}
+ r.onstop=()=>{
+ stream.getTracks().forEach(t=>t.stop())
+ if(epoch!==recEpoch)return
+ clearTimeout(recTimer);voiceStream=null;recorder=null;b.textContent='Кайра жазуу'
+ if(!data.length)return result('Үн жазылган жок.')
+ if(recUrl)URL.revokeObjectURL(recUrl)
+ recUrl=URL.createObjectURL(new Blob(data,{type:r.mimeType}))
+ const a=document.createElement('audio');a.src=recUrl;a.controls=true;a.onplay=()=>stop()
+ document.querySelector('#recAudio').replaceChildren(a);result('Үнүңүздү угуп, үлгү менен салыштырыңыз.')
+ }
+ r.start();b.textContent='Жазууну токтотуу';result('Окуңуз · 30 секундага чейин')
+ recTimer=setTimeout(()=>{if(r.state==='recording')r.stop()},30000)
+ }catch{voiceStream?.getTracks().forEach(t=>t.stop());voiceStream=null;recorder=null;if(epoch===recEpoch)result('Микрофонду колдонууга уруксат керек.')}
+ finally{b.disabled=false}
+}
+function words(s){return s.normalize('NFKD').replace(/[\u064b-\u065f\u0670\u06d6-\u06edـ]/g,'').replace(/[ٱأإآ]/g,'ا').replace(/ى/g,'ي').split(/[^ء-ي]+/).filter(Boolean)}
+function assess(s,t){
+ const a=words(s),b=words(t)
+ if(!b.length)return 'Арабча сөз таанылган жок. Кайра окуңуз.'
+ let i=0;while(i<a.length&&a[i]===b[i])i++
+ return i===a.length&&i===b.length?'Таанылган сөздөр үлгүгө дал келди.':i===a.length?'Ашыкча сөз угулду. Кайра текшериңиз.':'Кайра угуңуз · '+(i+1)+'-сөз — '+a[i]
+}
+function recognizeArabic(){
+ if(voiceStream||document.querySelector('#localRec').disabled)return
+ if(recEngine){recEngine.stop();return}
+ silence()
+ const b=document.querySelector('#speechRec'),epoch=++recEpoch
+ let got=false
+ try{
+ const r=recEngine=new (window.SpeechRecognition||window.webkitSpeechRecognition)()
+ r.lang='ar-SA';r.interimResults=false;r.maxAlternatives=1
+ r.onresult=e=>{if(epoch!==recEpoch)return;got=true;const s=e.results[0][0].transcript;result(assess(suras[sura].lines[verseIndex],s)+'\n'+s)}
+ r.onerror=()=>{if(epoch===recEpoch){got=true;result('Сөз таанылган жок. Үнүңүздү жазып, үлгү менен салыштырыңыз.')}}
+ r.onend=()=>{if(epoch!==recEpoch)return;clearTimeout(recTimer);recEngine=null;b.textContent='Арабча сөздөрдү текшерүү';if(!got)result('Кайра окуп көрүңүз.')}
+ r.start();result('Аятты окуңуз…');b.textContent='Угууну токтотуу';recTimer=setTimeout(()=>{if(recEngine===r)r.stop()},30000)
+ }catch{recEngine=null;result('Сөз таануу жеткиликсиз.')}
+}
+window.addEventListener('pagehide',()=>{if(coachOpen)endMic()})
+
+clips.ky101='data:audio/mpeg;base64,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FcHzFbkIfFYDKcqIImmcYwRDUOGj24S6INceCGWJ7sGQrQwWit9MRjbjPI/cNvQ/K61VGAp9oYMNRoQlqPLhUHaozRTN1ki2NKgL/qHIWAUJVITINBB0qLRZhP9WpBxR9i6Y7pLoZ+1NQBnrU12NGc1MdhDNVdsgdlz2DtYg2GnyZ2zBwWbrveiDn/uchhu7rKXqUMNT7QwWil2gkYaJILhqzLNTrbg9rl33Dd5dCq7EkkC96ZSLBaBHdayVit7SnMa/AEahDlvA/rzuRBcWgd/K9azbpKtHL6S7asU9Srfp6mN+kr5Y269zlupj3DPfcK+uW6mN7OpdysV8rAg1fODaIJM9D0xSSjFvA6h1jGk6QvGIECtjQXIVgU2awJipCMsSUMoEKjICygAt8gJUMVjC5AuiCClhBQhwu48BjDdKEthXiYhnCfiIgLQG0TMBBAPg4wfoF4d5DR6lwdTGXEoibhIQxg5wHICqIYBaAnRHAygjpADVJ0vuNmJdpUtxhHmQkmRpl5LceqGJU0jdPw1i//uSxP+DrWIKwk9rAUzLuVsBzLx5ElEZZJRul8JsSlSI5Ouk8yGkYJ4C5C6kkDmD9J2GiI8SsdI3j/OE5oiHMahRSPLiXY6yXEhOQvRbUgl0JUzUzuKuXLAtIavOCqYYEead6pmBLGifCPLiXZDzhL6pEshrU5xfiKxMayhy7WDqRKvRpzLtYUSlbHNmYYDtlboc0aFDmjQZI8WFJeLClpPWSk9ZBwSICRINEBpgmGhhg0QqNacQyAVUxggg8aERaT5Zc/z6vE9MFOivJRVO5O5ZbSHLJhXE4TQ0C4Vkg/cbYbgQm3I3VxiVimU0idhuCFMXS6hN4ydFUehpII8GZ4PUkjTOz52dm+5UkhIoULMPYs4SBChZlw7OU1xuUacWWzs7OxZrO00aKAwMQfFxbO7bm5Uszt+9GlFOztJxpQo+Lx2dmfN+zTuzs9ScWWUDg4WF2f/FhXFRRuLCtUxBTUUzLjEwMVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVf/7ksR3A9UNkKoMsNFAAAA0gAAABFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVU=';durations.ky101=1.52;ru[101]='Поднимите руки до плеч'
+
 restore()
-if(window.location?.hash==='#poses'){catalog();openLab(0,false)}else home()
+window.setInterval?.(()=>{let b=document.querySelector('.now');if(b)b.outerHTML=clockPreview()},60000);switch(window.location?.hash){
+case '#poses':if(!woman){catalog();openLab(0,false)}else catalog();break
+case '#women':chooseModel(1,0);break
+case '#kids':if(!kids)childMode(0);else home();break
+case '#wudu':ablution();break
+case '#daily':daily();break
+case '#course':course();break
+case '#voice':study(0);break
+default:home()
+}
 </script></html>
