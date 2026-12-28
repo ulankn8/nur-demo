@@ -42,6 +42,48 @@ nav,.dock,.player{position:sticky;bottom:0;z-index:3;backdrop-filter:blur(25px) 
  .lesson .between button{min-height:32px}
 }
 @media(max-width:360px){:root{--pad:14px}.segment button{padding-inline:2px}.picker h1{font-size:26px}.lesson .tools button:not(.play){width:43px}.lesson .arab{font-size:20px}}
+.intro{background:linear-gradient(118deg,#11254c,#244f9e);padding:22px;border-radius:25px;color:white;margin-top:14px}
+.intro .row{color:#d3e4ff;font-size:14px;gap:8px;font-weight:550}
+.intro h2{font-size:24px;margin:14px 0 5px;letter-spacing:-.7px}
+.intro p{font-size:15px;line-height:1.45;color:#eff5ff;margin:0}
+.num{display:grid;place-items:center;color:#215ed2;background:#edf3ff;min-width:39px;height:39px;border-radius:14px;font-size:14px;font-weight:600;font-variant-numeric:tabular-nums}
+.study-row{display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:46px}
+.study-row .segment{width:55%;margin:10px 0}
+.study-row button.primary{min-height:42px;font-weight:550;font-size:14px}
+.study header .round{font-size:14px;color:var(--blue)}
+.verseRows{display:grid;gap:8px}
+.verseRows button{width:100%;min-height:72px;border-radius:18px;padding:14px;gap:12px;background:white;border:1.5px solid transparent;justify-content:space-between}
+.verseRows button[aria-pressed=true]{background:#f9fbff;border-color:var(--blue);color:#153f90;box-shadow:0 3px 10px #2263e810}
+.verseRows [aria-pressed=true] .num,.ayah-pick button[aria-pressed=true]{background:var(--blue);color:white}
+.words{font:25px/1.65 "Geeza Pro",serif;text-align:right}
+.hiddenText,.conceal .words{display:none}.conceal .hiddenText{display:block;color:var(--sub);font-size:15px}
+.study-player{padding-top:6px}.study-player .tools{justify-content:space-evenly}
+#verseStatus{font-size:14px;text-align:center;font-weight:550;margin:5px auto 10px;color:#33558c}
+.ayah-pick{display:flex;align-items:center;justify-content:center;gap:6px;margin:4px auto}
+.ayah-pick button{height:38px;width:clamp(35px,10vw,42px);background:#ebf1fa;border-radius:14px;color:#305795;font-size:15px;font-weight:600}
+.lesson:has(.ayah-pick) .stage{height:min(33dvh,330px)}
+.lesson:has(.ayah-pick) .stage #man.live{width:min(100%,33dvh,330px)}
+.lesson .arab{overflow-wrap:anywhere;line-height:1.55}
+.lesson header span{max-width:calc(100% - 102px);text-wrap:balance}
+.lesson .between .mini{font-variant-numeric:tabular-nums}
+.lesson .between b{font-weight:550}
+.lesson .stage .round{width:44px;height:44px}
+.item.step.active{background:#eff5ff}
+.item.step.active .badge{background:var(--blue);color:white}
+nav button{font-size:11px;letter-spacing:-.1px;min-width:0}
+button{touch-action:manipulation;user-select:none;-webkit-user-select:none}
+@media(max-height:740px){
+ .checklist .item{min-height:60px;padding:8px 12px}
+ .checklist .tile{width:34px;height:34px}
+ .checklist small{font-size:12px;line-height:1.3}
+ section:has(.checklist) h1{margin-top:8px;font-size:28px}
+ section:has(.checklist) .meter{margin:10px 0}
+ .lesson:has(.ayah-pick) .stage{height:28dvh}
+ .lesson:has(.ayah-pick) .stage #man.live{width:min(100%,28dvh)}
+ .lesson:has(.ayah-pick) .arab{font-size:21px}
+ .intro{padding:17px}.intro h2{margin-top:8px}
+ .study-row .segment{margin:4px 0}
+}
 </style><main id="app"></main><script>/*The MIT License
 
 Copyright © 2010-2023 three.js authors
@@ -128,25 +170,25 @@ function rate(b){if(pending&&!paused)freeze();speed=speed==1?.8:speed==.8?1.2:1;
 function prime(){
 if(sound&&player.paused){player.src=clips.ky0;player.muted=true;player.play().then(()=>{if(player.muted&&playback!==player)player.pause()}).catch(()=>{})}
 if(!keepScreen&&navigator.wakeLock)navigator.wakeLock.request('screen').then(l=>{keepScreen=l;l.onrelease=()=>keepScreen=null}).catch(()=>{})}
-function start(){
+function start(first=0){
 stop();let id=token;run=true;document.querySelector('#toggle').innerHTML=I('pause')
-let status=document.querySelector('#status'),keys=sequence(step),index=0,arab=document.querySelector('.arab'),whole=steps[step][4]
+let status=document.querySelector('#status'),keys=sequence(step),index=first,arab=document.querySelector('.arab'),whole=steps[step][4]
 function later(fn,ms){schedule({fn,ms,id})}
 function finish(){if(auto)go(step+1);else{stop();document.querySelector('#toggle').innerHTML=I('play');status.textContent='Кийинки кадам →'}}
 function playNext(){
 if(id!==token)return
 if(index>=keys.length){finish();return}
-let key=keys[index++],guide=key.startsWith('ky'),verse=/^\d/.test(key)
+liveIndex=index;let key=keys[index++],guide=key.startsWith('ky'),verse=/^\d/.test(key)
 let n=keys.slice(0,index).filter(v=>!v.startsWith('ky')).length
 if(!guide&&keys.length>1){
-if(whole.includes('۝'))arab.textContent=whole.split('۝')[n-1]
+if(whole.includes('۝')){arab.textContent=whole.split('۝')[n-1];document.querySelectorAll('.ayah-pick button').forEach((el,i)=>el.setAttribute('aria-pressed',i===n-1))}
 if(['ar14','ar18'].includes(key))arab.textContent=whole.split('،')[0]}
 let label=(step===0&&index===2)?'Ниет':guide?'Нускама':verse?'Куран':'Арабча'
 let total=keys.filter(x=>!x.startsWith('ky')).length;if(!guide&&total>=3)label+=' · '+n+'/'+total
 status.textContent=sound?label:'Үн өчүк'
 let completed=false
 function done(sec){
-if(id!==token||completed)return;completed=true;playback=null;if(animateArt&&action[step]){cancelAnimationFrame(frame);let base=index===1?0:keys.slice(0,index-1).reduce((v,x)=>v+durations[x]+.13,0)*1000;let ts=performance.now();function tail(t){if(token!==id||!animateArt||paused)return;animateArt(base+sec*1000+(t-ts)*speed);if(t-ts<130/speed)frame=requestAnimationFrame(tail)}tail(ts)}
+if(id!==token||completed)return;completed=true;playback=null;if(animateArt&&action[step]){cancelAnimationFrame(frame);let base=index===1?0:keys.slice(0,index-1).reduce((v,x)=>v+durations[x]+.13,0)*1000;let ts=performance.now();function tail(t){if(token!==id||!animateArt||paused)return;animateArt(poseTime=base+sec*1000+(t-ts)*speed);if(t-ts<130/speed)frame=requestAnimationFrame(tail)}tail(ts)}
 let gap=gapFor(key,index===keys.length,sec,step===0&&index===2)
 if(practice&&!guide&&sound)status.textContent='Кайталаңыз'
 later(playNext,gap)}
@@ -154,8 +196,8 @@ if(sound&&guide&&!(step===0&&index===2)&&lang==='ru'&&ss){
 followVoice(id,key,index,true);let u=new SpeechSynthesisUtterance((key==='ky312'?'Прочитайте дуа Кунут':ru[Number(key.slice(2))]));u.lang='ru-RU';u.rate=.95*speed;speaking=true;u.onend=u.onerror=()=>{if(id!==token)return;speaking=false;done(durations[key])};ss.speak(u);return}
 player.muted=!sound;player.src=clips[key];player.playbackRate=speed;playback=player
 followVoice(id,key,index,false);player.onended=()=>done(player.duration||durations[key])
-function failed(){if(id!==token)return;stop();status.textContent='Үн үчүн ▶ басыңыз';document.querySelector('#toggle').innerHTML=I('play')}
-player.onerror=failed;player.play().catch(()=>{if(!paused)failed()})
+function failed(){if(id!==token||completed)return;stop();status.textContent='Үн үчүн ▶ басыңыз';document.querySelector('#toggle').innerHTML=I('play')}
+player.onerror=failed;player.play().catch(()=>{if(!paused&&index===liveIndex+1)failed()})
 }
 playNext()}
 function rhythm(f){return '<b>Угуу режими</b>'+segment(['Бирге окуу','Угуп кайталоо'],practice?1:0,i=>'practice='+!!i+';'+f)}
@@ -163,14 +205,14 @@ function previewTrack(i,b){stop();for(let el of document.querySelectorAll('.samp
 function studio(from=false){show(`${head('Үндөр','settings('+from+')')}<h1>Үндөр</h1><div class="group sp">${[['ky200','Сүннөт · Ниет','Багымдат'],['ky201','Парз · Ниет','Багымдат'],['ky1','Нускама','George · Кыргызча'],['001001','Куран','Махмуд Халил аль-Хусари'],['ar1','Такбир жана дубалар','Brian · Арабча']].map(([id,t,d])=>`<div class="item"><span class="grow"><b>${t}</b><small>${d}</small></span><button class="mini sample" onclick="previewTrack('${id}',this)">Угуу</button></div>`).join('')}</div><p class="note">Нускама жана дубалар синтезделген. Курандын аудиосу <a href="https://everyayah.com/" target="_blank" rel="noopener">EveryAyah</a> сайтынан алынган. Айтылышын устаздан тактаңыз.</p>`)}
 
 
-Object.assign(paths,{dusk:'M4 18h16M3 21h18M6 15a6 6 0 1112 0M12 2v2M3 7l2 2m14 0 2-2M2 14h1m18 0h1',next:'M5 5v14l11-7zM19 5v14',prev:'M19 5v14L8 12zM5 5v14',pause:'M6 5h3.5v14H6zM14.5 5H18v14h-3.5z',list:'M8 6h13M8 12h13M8 18h13M3 6h.5M3 12h.5M3 18h.5',zoom:'M17 10a7 7 0 11-14 0 7 7 0 0114 0M15 15l6 6M7 10h6m-3-3v6',out:'M17 10a7 7 0 11-14 0 7 7 0 0114 0M15 15l6 6M7 10h6',shirt:'M8 3L2 7l3 5 2-1v10h10V11l2 1 3-5-6-4Q12 9 8 3Z',logo:'M21 15A9.9 9.9 0 019 2C-3 6 2 23 13 22Q19 21 21 15ZM16 2Q16 7 21 7Q16 7 16 12Q16 7 11 7Q16 7 16 2Z'})
+Object.assign(paths,{quran:'M2 5Q7 3 12 6Q17 3 22 5V19Q17 17 12 20Q7 17 2 19ZM12 6V20M5 9Q7 8 9 10M15 10Q17 8 19 9M5 13Q7 12 9 14M15 14Q17 12 19 13',dusk:'M4 18h16M3 21h18M6 15a6 6 0 1112 0M12 2v2M3 7l2 2m14 0 2-2M2 14h1m18 0h1',next:'M5 5v14l11-7zM19 5v14',prev:'M19 5v14L8 12zM5 5v14',pause:'M6 5h3.5v14H6zM14.5 5H18v14h-3.5z',list:'M8 6h13M8 12h13M8 18h13M3 6h.5M3 12h.5M3 18h.5',zoom:'M17 10a7 7 0 11-14 0 7 7 0 0114 0M15 15l6 6M7 10h6m-3-3v6',out:'M17 10a7 7 0 11-14 0 7 7 0 0114 0M15 15l6 6M7 10h6',shirt:'M8 3L2 7l3 5 2-1v10h10V11l2 1 3-5-6-4Q12 9 8 3Z',logo:'M21 15A9.9 9.9 0 019 2C-3 6 2 23 13 22Q19 21 21 15ZM16 2Q16 7 21 7Q16 7 16 12Q16 7 11 7Q16 7 16 2Z'})
 const I=k=>`<svg aria-hidden="true" viewBox="0 0 24 24" fill="${['play','prev','next','pause','logo'].includes(k)?'currentColor':'none'}" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="${paths[k]}"/></svg>`
 const btn=(k,f,title,cls='round')=>`<button class="${cls}" onclick="${f}" aria-label="${title}">${I(k)}</button>`
 const soundBtn=()=>btn(sound?'sound':'off','changeSound(this)','Үн')
 const head=(t,f='home()')=>`<header>${btn('back',f,'Артка')}<span>${t}</span>${soundBtn()}</header>`
 const cta=(t,f,k='')=>`<button class="cta" onclick="${f}">${k?I(k):''}${t}</button>`
 const dock=(s)=>`<div class="dock">${s}</div>`
-const nav=n=>`<nav>${['Башкы','Сабактар','Жөндөөлөр'].map((t,j)=>`<button class="${j==n?'sel':''}" onclick="${['home','lessons','settings'][j]}()">${I(['home','book','gear'][j])}${t}</button>`).join('')}</nav>`
+const nav=n=>`<nav>${['Башкы','Сабактар','Сүрөлөр','Жөндөөлөр'].map((t,j)=>`<button class="${j==n?'sel':''}" onclick="${['home','lessons','library','settings'][j]}()">${I(['home','book','quran','gear'][j])}${t}</button>`).join('')}</nav>`
 const tile=k=>`<span class="tile ${k}">${I(k)}</span>`,end=t=>`<span class="end">${t}${I('right')}</span>`
 const item=(k,t,d,f)=>`<button class="item" onclick="${f}">${tile(k)}<span class="grow"><b>${t}</b></span>${end(d)}</button>`
 const tick=on=>`<span class="check ${on?'checked':''}">${on?I('tick'):''}</span>`
@@ -309,7 +351,7 @@ return [key,progress+.07*(progress-Math.sin(progress*2*Math.PI)/(2*Math.PI)-prog
 }
 let animateArt=null
 function mount(n,repeat=false){
-cancelAnimationFrame(frame)
+if(!repeat)cancelAnimationFrame(frame)
 animateArt=null
 const box=document.querySelector('.stage'),el=document.querySelector('#man')
 if(!box)return
@@ -317,7 +359,7 @@ expanded=false
 const modeButton=box.querySelector('.rotate')
 const useDrawing=art&&!lower
 modeButton.textContent=useDrawing?'3D ↻':'↻'
-function change(){art=!art;cancelAnimationFrame(frame);box.querySelector('canvas')?.remove();box.querySelector('.toart')?.remove();el.hidden=false;el.style.transform='';let zoom=box.querySelector('.round');if(zoom)zoom.innerHTML=I('zoom');mount(n,true)}
+function change(){art=!art;box.querySelector('canvas')?.remove();box.querySelector('.toart')?.remove();el.hidden=false;el.style.transform='';let zoom=box.querySelector('.round');if(zoom)zoom.innerHTML=I('zoom');mount(n,true);if(action[step]&&animateArt)animateArt(poseTime)}
 if(!useDrawing){
 if(!lower){let b=document.createElement('button');b.className='toart';b.textContent='Сүрөт';b.onclick=change;box.append(b)}
 mount3d(n,repeat);return}
@@ -345,20 +387,21 @@ animateArt=ms=>{lastTime=ms;paint(ms)}
 paint(repeat&&run?9999:0)}
 function followVoice(id,key,index,muted){
  if(!animateArt||!action[step])return
- const draw=animateArt,offset=index===1?0:sequence(step).slice(0,index-1).reduce((v,x)=>v+durations[x]+.13,0)*1000
+ const offset=index===1?0:sequence(step).slice(0,index-1).reduce((v,x)=>v+durations[x]+.13,0)*1000
  cancelAnimationFrame(frame)
- const begin=performance.now()
+ let elapsed=0,prior=performance.now()
  function update(now){
-   if(token!==id||draw!==animateArt)return
-   if(paused){frame=requestAnimationFrame(update);return}
-   let t=muted?(now-begin)*speed:Math.min(player.currentTime,durations[key])*1000
-   draw(offset+t)
+   if(token!==id||!animateArt)return
+   if(paused){prior=now;frame=requestAnimationFrame(update);return}
+   elapsed+=Math.max(0,now-prior)*speed;prior=now
+   let t=muted?elapsed:Math.min(player.currentTime,durations[key])*1000
+   animateArt(poseTime=offset+t)
    if(offset+t<3100)frame=requestAnimationFrame(update)
  }
  frame=requestAnimationFrame(update)
 }
 function mount3d(n,repeat=false){
-cancelAnimationFrame(frame)
+if(!repeat)cancelAnimationFrame(frame)
 let box=document.querySelector('.stage'),fallback=document.querySelector('#man')
 if(!box)return
 try{model??=createModel()}catch(e){box.dataset.error='3D недоступно';return}
@@ -398,18 +441,18 @@ step=Math.max(0,i);bookmark={j:prayer,p:part,i:step,r:plan[step].round,total:ste
 if(!step){t=lang=='ky'?'Ниет · Үлгү':'Пример намерения';cue=niyet(part)}
 show(`${head(names[prayer]+' · '+parts[part],'choose(part)')}<div class="between"><b>${plan[step].round}-рекет · ${rounds} рекет</b><button class="mini" onclick="lessons(1)">${step+1} / ${steps.length} ${I('list')}</button></div><div class="bar">${Array.from({length:rounds},(_,r)=>{let list=plan.filter(x=>x.round===r+1);return `<span><i style="width:${100*list.filter(x=>plan.indexOf(x)<=step).length/list.length}%"></i></span>`}).join('')}</div>
 <div class="stage"><button class="rotate" aria-label="Көрүнүштү өзгөртүү">3D ↻</button><div id="man" role="img" aria-label="${t}" class="${n<4?'upper':'lower'}" style="background-position:${n%2?100:0}% ${n%4>=2?100:0}%;scale:${n===3?'-1 1':'1'}"></div>${n==1||n==2?btn('zoom','detail(this)','Колду жакындан көрүү'):''}</div>
-<h2>${t}</h2><p>${cue||(lang=='ky'?'Угуп, кайталаңыз':'Слушайте и повторяйте')}</p><div class="arab" lang="ar" dir="rtl">${a.split('۝')[0]}</div>`,null,`<div class="player"><div class="tools">${btn('repeat','go(step)','Кайталоо','')}<button aria-label="Мурунку кадам" onclick="go(step-1)" ${step?'':'disabled'}>${I('prev')}</button><button class="play" id="toggle" aria-label="Баштоо же токтотуу" onclick="toggle()">${I('play')}</button>${btn('next','go(step+1)','Кийинки кадам','')}<button onclick="rate(this)">${speed}×</button></div><div class="between"><small id="status">Тыныгуу</small><button class="primary" onclick="auto=!auto;save();this.textContent=mode()">${mode()}</button></div></div>`,'lesson')
-mount(n);if(play)start()}
+<h2>${t}</h2><p>${cue||(lang=='ky'?'Угуп, кайталаңыз':'Слушайте и повторяйте')}</p><div class="arab" lang="ar" dir="rtl">${a.split('۝')[0]}</div>${ayahControls()}`,null,`<div class="player"><div class="tools">${btn('repeat',a.includes('۝')?'start(liveIndex)':'go(step)','Кайталоо','')}<button aria-label="Мурунку кадам" onclick="go(step-1)" ${step?'':'disabled'}>${I('prev')}</button><button class="play" id="toggle" aria-label="Баштоо же токтотуу" onclick="toggle()">${I('play')}</button>${btn('next','go(step+1)','Кийинки кадам','')}<button onclick="rate(this)">${speed}×</button></div><div class="between"><small id="status">Тыныгуу</small><button class="primary" onclick="auto=!auto;save();this.textContent=mode()">${mode()}</button></div></div>`,'lesson')
+poseTime=0;liveIndex=0;mount(n);if(play)start()}
 
 function lessons(from=0,rec=from===1?plan[step].round-1:0){if(!from)return catalog();
-let list=steps.map(([n,t,k,r,a],j)=>plan[j].round===rec+1?`<button class="item step" onclick="go(${j})"><span class="badge">${j+1}</span><span class="grow"><b>${t}</b><small dir="auto" class="truncate">${j===0?niyet(part):a||(lang=='ky'?k:r)}</small></span><span class="end primary">${I('play')}</span></button>`:'').join('')
+let list=steps.map(([n,t,k,r,a],j)=>plan[j].round===rec+1?`<button class="item step ${from===1&&step===j?'active':''}" onclick="go(${j})"><span class="badge">${j+1}</span><span class="grow"><b>${t}</b><small dir="auto" class="truncate">${j===0?niyet(part):a||(lang=='ky'?k:r)}</small></span><span class="end primary">${I('play')}</span></button>`:'').join('')
 show(`${from?head('Кадамдар',from===1?'go(step,false)':from===3?'catalog()':'choose(part)'):'<header><h1>Сабактар</h1>'+soundBtn()+'</header>'}<div class="between sp"><h2>${names[prayer]}</h2><button class="mini" onclick="choose(part)">${parts[part]} ${I('right')}</button></div>${segment(Array.from({length:rounds},(_,j)=>(j+1)+'-рекет'),rec,i=>'lessons('+from+','+i+')')}<div class="group">${list}</div>`,from?null:1)}
 function settings(from=false,keep=false){
 let f='settings('+from+',true)'
 show(`${from?head(names[prayer],'choose(part)'):''}<h1>${from?'Үн жана ылдамдык':'Жөндөөлөр'}</h1>
 <div class="sp"><b>Нускама тили</b>${segment(['Кыргызча','Русский'],lang=='ky'?0:1,i=>"lang='"+(i?'ru':'ky')+"';"+f)}<b>Окуу ылдамдыгы</b>${segment(['0.8×','1×','1.2×'],[.8,1,1.2].indexOf(speed),i=>'speed='+[.8,1,1.2][i]+';'+f)}</div>
 <div class="group">${[['sound','Үн',sound,'sound'],['play','Автоматтык өтүү',auto,'auto']].map(([k,t,v,key])=>`<button class="item" role="switch" aria-checked="${v}" onclick="${key}=!${key};${f}">${tile(k)}<b class="grow">${t}</b><span class="switch ${v?'on':''}"></span></button>`).join('')}</div>
-<div class="sp">${rhythm(f)}<b>Кол байлоо</b>${positionPicker(f)}</div><div class="group sp">${item('sound','Үндөр','Кыргызча · Арабча','studio('+from+')')}</div><p class="note">Кыргызча нускамалар жана арабча окуу файлда сакталган. Айтылышын устаздан тактаңыз.</p><a class="source" href="https://muftiyat.kg/ru/article/zhalpy/bagymdat-namazynyn-okulushu/" target="_blank" rel="noopener">Булак · Кыргызстан мусулмандарынын дин башкармалыгы ↗</a>`,from?null:2,from?dock(cta('Даяр','choose(part)')):'','',keep)}
+<div class="sp">${rhythm(f)}<b>Кол байлоо</b>${positionPicker(f)}</div><div class="group sp">${item('sound','Үндөр','Кыргызча · Арабча','studio('+from+')')}</div><p class="note">Кыргызча нускамалар жана арабча окуу файлда сакталган. Айтылышын устаздан тактаңыз.</p><a class="source" href="https://muftiyat.kg/ru/article/zhalpy/bagymdat-namazynyn-okulushu/" target="_blank" rel="noopener">Булак · Кыргызстан мусулмандарынын дин башкармалыгы ↗</a>`,from?null:3,from?dock(cta('Даяр','choose(part)')):'','',keep)}
 let prayer=0,detailUnit,rounds,plan=[]
 const templates=steps.slice(),baseMotion={...action}
 const moreSuras=[
@@ -518,6 +561,80 @@ function changeSound(b){
  let st=document.querySelector('#status')
  if(run&&st)st.textContent=sound?'Угуңуз':'Үн өчүк'
 }
+const suras=[
+ ['Фатиха',1,templates.slice(4,11).map(x=>x[4])],
+ ['Каусар',108,templates[12][4].split('۝')],
+ ['Ихлас',112,templates[31][4].split('۝')],
+ ...moreSuras.map(([title,str],i)=>[title,i+113,str.split('۝')])
+].map(([title,num,lines])=>({title,num,lines:lines.map(x=>x.trim()),keys:lines.map((_,i)=>String(num).padStart(3,'0')+'00'+(i+1))}))
+let sura=0,verseIndex=0,cycles=3,iteration=1,conceal=false,drillState='',waitVerse=false
+function library(){
+ show(`<header><span class="brand">${I('quran')}Сүрөлөр</span></header><div class="intro"><div class="row">${I('repeat')}Аяттарды жаттоо</div><h2>Угуп, кайталаңыз</h2><p>Ар бир аятты 1, 3 же 5 жолу угуңуз. Текстти жашырып, жатка айтып көрүңүз.</p></div><div class="group sp">${suras.map(({title,num,lines},i)=>`<button class="item" onclick="study(${i})"><span class="num">${num}</span><b class="grow">${title}</b>${end(lines.length+' аят')}</button>`).join('')}</div><p class="note">Куран окуган — Махмуд Халил аль-Хусари.</p>`,2)
+}
+function study(i){
+ sura=i;verseIndex=0;iteration=1;drillState='';conceal=false;waitVerse=false
+ const s=suras[i]
+ show(`<header>${btn('back','library()','Артка')}<span>${s.title} · ${s.lines.length} аят</span><button class="round" onclick="rate(this)" aria-label="Ылдамдык">${speed}×</button></header>
+ <div class="study-row"><b>Ар бир аят</b>${segment(['1×','3×','5×'],[1,3,5].indexOf(cycles),k=>'setCycles('+[1,3,5][k]+',this)')}</div>
+ <div class="study-row"><small>Аятты тандаңыз</small><button class="primary" onclick="hideText(this)">Текстти жашыруу</button></div>
+ <div class="verseRows">${s.lines.map((x,j)=>`<button onclick="playVerse(${j})" aria-label="${j+1}-аят" aria-pressed="${j===0}"><span class="num">${j+1}</span><span class="words" lang="ar" dir="rtl">${x}</span><span class="hiddenText">Жатка айтыңыз</span></button>`).join('')}</div>`,null,`<div class="player study-player"><div id="verseStatus" aria-live="polite"></div><div class="tools">${btn('repeat','playVerse(verseIndex)','Аятты кайталоо','')}<button id="vp" onclick="playVerse(verseIndex-1)" aria-label="Мурунку аят">${I('prev')}</button><button id="vplay" class="play" onclick="pauseVerse()" aria-label="Угуу же токтотуу">${I('play')}</button><button id="vn" onclick="playVerse(verseIndex+1)" aria-label="Кийинки аят">${I('next')}</button><button id="vsound" onclick="changeSound(this)" aria-label="Үн">${I(sound?'sound':'off')}</button></div></div>`,'study')
+ syncVerse()
+}
+function hideText(b){
+ conceal=!conceal;document.querySelector('.verseRows').classList.toggle('conceal',conceal)
+ b.textContent=conceal?'Текстти көрсөтүү':'Текстти жашыруу'
+}
+function setCycles(value,b){
+ cycles=value;iteration=1
+ for(let k of b.parentElement.children){let on=k===b;k.classList.toggle('active',on);k.setAttribute('aria-pressed',on)}
+ syncVerse()
+}
+function syncVerse(){
+ const s=suras[sura],q=x=>document.querySelector(x)
+ q('#vp').disabled=verseIndex===0;q('#vn').disabled=verseIndex===s.keys.length-1
+ q('#vplay').innerHTML=I(run?'pause':'play')
+ q('#verseStatus').textContent=drillState||((verseIndex+1)+'-аят  ·  '+iteration+' / '+cycles+(paused?'  ·  Тыныгуу':waitVerse?'  ·  Кайталаңыз':''))
+ document.querySelectorAll('.verseRows button').forEach((b,j)=>b.setAttribute('aria-pressed',j===verseIndex))
+}
+function playVerse(j,times=1){
+ const s=suras[sura]
+ if(!s.keys[j])return
+ stop();verseIndex=j;iteration=times;run=true;waitVerse=false;drillState=''
+ const id=token,key=s.keys[j]
+ syncVerse()
+ const row=document.querySelector('.verseRows [aria-pressed="true"]')
+ if(row){let box=row.getBoundingClientRect();if(box.top<0||box.bottom>document.querySelector('.study-player').getBoundingClientRect().top)row.scrollIntoView({block:'center',behavior:'smooth'})}
+ player.src=clips[key];player.muted=!sound;player.playbackRate=speed;playback=player
+ player.onended=()=>{
+ if(id!==token)return
+ playback=null;waitVerse=true;syncVerse()
+ schedule({id,ms:Math.min(5600,Math.max(1150,durations[key]*760)),fn(){
+ if(iteration<cycles)playVerse(j,iteration+1)
+ else if(j+1<s.keys.length)playVerse(j+1)
+ else{stop();drillState='Сүрө аяктады · Кайра угуңуз';syncVerse()}
+ }})
+ }
+ player.onerror=()=>verseError(id)
+ player.play().catch(()=>{if(!paused)verseError(id)})
+}
+function verseError(id){if(token===id){stop();drillState='Угуу үчүн ▶ басыңыз';syncVerse()}}
+function pauseVerse(){
+ if(!paused&&!run){playVerse(drillState.startsWith('Сүрө')?0:verseIndex);return}
+ let id=token
+ if(run){paused=true;run=false;if(pending)freeze();else player.pause()}
+ else{paused=false;run=true;if(pending)schedule(pending);else player.play().catch(()=>verseError(id))}
+ syncVerse()
+}
+let liveIndex=0,poseTime=0
+function jumpVerse(j){
+ const seq=sequence(step),pos=seq.map((key,i)=>/^\d/.test(key)?i:-1).filter(i=>i>=0)[j]
+ if(pos!==undefined)start(pos)
+}
+function ayahControls(){
+ const verses=sequence(step).filter(key=>/^\d/.test(key))
+ return verses.length<2?'':`<div class="ayah-pick">${verses.map((key,i)=>`<button aria-label="${i+1}-аятты угуу" aria-pressed="${i===0}" onclick="jumpVerse(${i})">${i+1}</button>`).join('')}</div>`
+}
+
 restore()
 home()
 </script></html>
