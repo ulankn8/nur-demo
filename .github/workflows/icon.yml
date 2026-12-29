@@ -1,0 +1,26 @@
+name: Compile iPhone app icon
+on:
+  push:
+    branches: [namazhelp-ios-icon-1]
+permissions:
+  contents: read
+jobs:
+  icon:
+    runs-on: macos-15
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            ios/Assets.xcassets
+      - name: Build AppIcon with Xcode
+        run: |
+          mkdir compiled
+          xcrun actool --compile compiled --app-icon AppIcon --output-partial-info-plist compiled/partial.plist --target-device iphone --target-device ipad --minimum-deployment-target 16.0 --platform iphoneos ios/Assets.xcassets
+          test -s compiled/Assets.car
+      - uses: actions/upload-artifact@v4
+        with:
+          name: NamazIcon
+          path: compiled/
+          retention-days: 1
